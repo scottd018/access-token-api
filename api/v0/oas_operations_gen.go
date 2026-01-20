@@ -6,8 +6,12 @@ package api
 type OperationName = string
 
 const (
-	CreateUserOperation OperationName = "CreateUser"
-	DeleteUserOperation OperationName = "DeleteUser"
-	GetUserOperation    OperationName = "GetUser"
-	ListUsersOperation  OperationName = "ListUsers"
+	CreateUserOperation            OperationName = "CreateUser"
+	CreateUserAccessTokenOperation OperationName = "CreateUserAccessToken"
+	DeleteUserOperation            OperationName = "DeleteUser"
+	DeleteUserAccessTokenOperation OperationName = "DeleteUserAccessToken"
+	GetUserOperation               OperationName = "GetUser"
+	ListUserAccessTokensOperation  OperationName = "ListUserAccessTokens"
+	ListUsersOperation             OperationName = "ListUsers"
+	UpdateUserAccessTokenOperation OperationName = "UpdateUserAccessToken"
 )

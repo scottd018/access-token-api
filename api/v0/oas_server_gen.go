@@ -14,24 +14,48 @@ type Handler interface {
 	//
 	// POST /users
 	CreateUser(ctx context.Context, req *User) (CreateUserRes, error)
+	// CreateUserAccessToken implements createUserAccessToken operation.
+	//
+	// Create an access token for an existing user.
+	//
+	// POST /users/{userId}/accessTokens
+	CreateUserAccessToken(ctx context.Context, params CreateUserAccessTokenParams) (CreateUserAccessTokenRes, error)
 	// DeleteUser implements deleteUser operation.
 	//
 	// Delete an existing user.
 	//
 	// DELETE /users/{userId}
 	DeleteUser(ctx context.Context, params DeleteUserParams) (DeleteUserRes, error)
+	// DeleteUserAccessToken implements deleteUserAccessToken operation.
+	//
+	// Delete access token for an existing user.
+	//
+	// DELETE /users/{userId}/accessTokens/{accessTokenId}
+	DeleteUserAccessToken(ctx context.Context, params DeleteUserAccessTokenParams) (DeleteUserAccessTokenRes, error)
 	// GetUser implements getUser operation.
 	//
 	// Get an existing user.
 	//
 	// GET /users/{userId}
 	GetUser(ctx context.Context, params GetUserParams) (GetUserRes, error)
+	// ListUserAccessTokens implements listUserAccessTokens operation.
+	//
+	// List access tokens for an existing user.
+	//
+	// GET /users/{userId}/accessTokens
+	ListUserAccessTokens(ctx context.Context, params ListUserAccessTokensParams) (ListUserAccessTokensRes, error)
 	// ListUsers implements listUsers operation.
 	//
 	// List existing users.
 	//
 	// GET /users
 	ListUsers(ctx context.Context) (ListUsersRes, error)
+	// UpdateUserAccessToken implements updateUserAccessToken operation.
+	//
+	// Update access token for an existing user.
+	//
+	// PATCH /users/{userId}/accessTokens/{accessTokenId}
+	UpdateUserAccessToken(ctx context.Context, params UpdateUserAccessTokenParams) (UpdateUserAccessTokenRes, error)
 }
 
 // Server implements http server based on OpenAPI v3 specification and

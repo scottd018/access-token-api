@@ -8,280 +8,31 @@ import (
 	"github.com/go-faster/errors"
 )
 
-type CreateUserBadRequest Error
-
-func (*CreateUserBadRequest) createUserRes() {}
-
-type CreateUserConflict Error
-
-func (*CreateUserConflict) createUserRes() {}
-
-type CreateUserForbidden Error
-
-func (*CreateUserForbidden) createUserRes() {}
-
-type CreateUserInternalServerError Error
-
-func (*CreateUserInternalServerError) createUserRes() {}
-
-type CreateUserUnauthorized Error
-
-func (*CreateUserUnauthorized) createUserRes() {}
-
-type DeleteUserBadRequest Error
-
-func (*DeleteUserBadRequest) deleteUserRes() {}
-
-type DeleteUserForbidden Error
-
-func (*DeleteUserForbidden) deleteUserRes() {}
-
-type DeleteUserInternalServerError Error
-
-func (*DeleteUserInternalServerError) deleteUserRes() {}
-
-type DeleteUserNotFound Error
-
-func (*DeleteUserNotFound) deleteUserRes() {}
-
-type DeleteUserUnauthorized Error
-
-func (*DeleteUserUnauthorized) deleteUserRes() {}
-
-// Ref: #/components/schemas/Error
-type Error struct {
-	// A unique error code for programmatic handling.
-	Code int32 `json:"code"`
-	// A human-readable error message.
-	Message string `json:"message"`
-}
-
-// GetCode returns the value of Code.
-func (s *Error) GetCode() int32 {
-	return s.Code
-}
-
-// GetMessage returns the value of Message.
-func (s *Error) GetMessage() string {
-	return s.Message
-}
-
-// SetCode sets the value of Code.
-func (s *Error) SetCode(val int32) {
-	s.Code = val
-}
-
-// SetMessage sets the value of Message.
-func (s *Error) SetMessage(val string) {
-	s.Message = val
-}
-
-type GetUserBadRequest Error
-
-func (*GetUserBadRequest) getUserRes() {}
-
-type GetUserForbidden Error
-
-func (*GetUserForbidden) getUserRes() {}
-
-type GetUserInternalServerError Error
-
-func (*GetUserInternalServerError) getUserRes() {}
-
-type GetUserNotFound Error
-
-func (*GetUserNotFound) getUserRes() {}
-
-type GetUserUnauthorized Error
-
-func (*GetUserUnauthorized) getUserRes() {}
-
-type ListUsersBadRequest Error
-
-func (*ListUsersBadRequest) listUsersRes() {}
-
-type ListUsersForbidden Error
-
-func (*ListUsersForbidden) listUsersRes() {}
-
-type ListUsersInternalServerError Error
-
-func (*ListUsersInternalServerError) listUsersRes() {}
-
-type ListUsersOKApplicationJSON []UserResponse
-
-func (*ListUsersOKApplicationJSON) listUsersRes() {}
-
-type ListUsersUnauthorized Error
-
-func (*ListUsersUnauthorized) listUsersRes() {}
-
-type Location url.URL
-
-// NewOptLocation returns new OptLocation with value set to v.
-func NewOptLocation(v Location) OptLocation {
-	return OptLocation{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptLocation is optional Location.
-type OptLocation struct {
-	Value Location
-	Set   bool
-}
-
-// IsSet returns true if OptLocation was set.
-func (o OptLocation) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptLocation) Reset() {
-	var v Location
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptLocation) SetTo(v Location) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptLocation) Get() (v Location, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptLocation) Or(d Location) Location {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// Ref: #/components/schemas/User
-type User struct {
-	Name UserName `json:"name"`
-	Type UserType `json:"type"`
-}
-
-// GetName returns the value of Name.
-func (s *User) GetName() UserName {
-	return s.Name
-}
-
-// GetType returns the value of Type.
-func (s *User) GetType() UserType {
-	return s.Type
-}
-
-// SetName sets the value of Name.
-func (s *User) SetName(val UserName) {
-	s.Name = val
-}
-
-// SetType sets the value of Type.
-func (s *User) SetType(val UserType) {
-	s.Type = val
-}
-
-// UserCreateHeaders wraps UserResponse with response headers.
-type UserCreateHeaders struct {
-	Location OptLocation
-	Response UserResponse
-}
-
-// GetLocation returns the value of Location.
-func (s *UserCreateHeaders) GetLocation() OptLocation {
-	return s.Location
-}
-
-// GetResponse returns the value of Response.
-func (s *UserCreateHeaders) GetResponse() UserResponse {
-	return s.Response
-}
-
-// SetLocation sets the value of Location.
-func (s *UserCreateHeaders) SetLocation(val OptLocation) {
-	s.Location = val
-}
-
-// SetResponse sets the value of Response.
-func (s *UserCreateHeaders) SetResponse(val UserResponse) {
-	s.Response = val
-}
-
-func (*UserCreateHeaders) createUserRes() {}
-
-type UserID int64
-
-type UserName string
-
-// Merged schema.
-// Ref: #/components/schemas/UserResponse
-type UserResponse struct {
-	Name UserName `json:"name"`
-	Type UserType `json:"type"`
-	ID   UserID   `json:"id"`
-}
-
-// GetName returns the value of Name.
-func (s *UserResponse) GetName() UserName {
-	return s.Name
-}
-
-// GetType returns the value of Type.
-func (s *UserResponse) GetType() UserType {
-	return s.Type
-}
-
-// GetID returns the value of ID.
-func (s *UserResponse) GetID() UserID {
-	return s.ID
-}
-
-// SetName sets the value of Name.
-func (s *UserResponse) SetName(val UserName) {
-	s.Name = val
-}
-
-// SetType sets the value of Type.
-func (s *UserResponse) SetType(val UserType) {
-	s.Type = val
-}
-
-// SetID sets the value of ID.
-func (s *UserResponse) SetID(val UserID) {
-	s.ID = val
-}
-
-func (*UserResponse) deleteUserRes() {}
-func (*UserResponse) getUserRes()    {}
-
-// Type of the user.
-// Ref: #/components/schemas/UserType
-type UserType string
+type AttributeAccessTokenID int64
+
+// State of the access token.
+// Ref: #/components/schemas/AttributeAccessTokenState
+type AttributeAccessTokenState string
 
 const (
-	UserTypeLocal UserType = "local"
+	AttributeAccessTokenStateActive  AttributeAccessTokenState = "active"
+	AttributeAccessTokenStateRevoked AttributeAccessTokenState = "revoked"
 )
 
-// AllValues returns all UserType values.
-func (UserType) AllValues() []UserType {
-	return []UserType{
-		UserTypeLocal,
+// AllValues returns all AttributeAccessTokenState values.
+func (AttributeAccessTokenState) AllValues() []AttributeAccessTokenState {
+	return []AttributeAccessTokenState{
+		AttributeAccessTokenStateActive,
+		AttributeAccessTokenStateRevoked,
 	}
 }
 
 // MarshalText implements encoding.TextMarshaler.
-func (s UserType) MarshalText() ([]byte, error) {
+func (s AttributeAccessTokenState) MarshalText() ([]byte, error) {
 	switch s {
-	case UserTypeLocal:
+	case AttributeAccessTokenStateActive:
+		return []byte(s), nil
+	case AttributeAccessTokenStateRevoked:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -289,12 +40,598 @@ func (s UserType) MarshalText() ([]byte, error) {
 }
 
 // UnmarshalText implements encoding.TextUnmarshaler.
-func (s *UserType) UnmarshalText(data []byte) error {
-	switch UserType(data) {
-	case UserTypeLocal:
-		*s = UserTypeLocal
+func (s *AttributeAccessTokenState) UnmarshalText(data []byte) error {
+	switch AttributeAccessTokenState(data) {
+	case AttributeAccessTokenStateActive:
+		*s = AttributeAccessTokenStateActive
+		return nil
+	case AttributeAccessTokenStateRevoked:
+		*s = AttributeAccessTokenStateRevoked
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
 }
+
+type AttributeAccessTokenString string
+
+type AttributeHeaderLocation url.URL
+
+type AttributeUserID int64
+
+type AttributeUserName string
+
+// Type of the user.
+// Ref: #/components/schemas/AttributeUserType
+type AttributeUserType string
+
+const (
+	AttributeUserTypeLocal AttributeUserType = "local"
+)
+
+// AllValues returns all AttributeUserType values.
+func (AttributeUserType) AllValues() []AttributeUserType {
+	return []AttributeUserType{
+		AttributeUserTypeLocal,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AttributeUserType) MarshalText() ([]byte, error) {
+	switch s {
+	case AttributeUserTypeLocal:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AttributeUserType) UnmarshalText(data []byte) error {
+	switch AttributeUserType(data) {
+	case AttributeUserTypeLocal:
+		*s = AttributeUserTypeLocal
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type CreateUserAccessTokenBadRequest ResponseGenericError
+
+func (*CreateUserAccessTokenBadRequest) createUserAccessTokenRes() {}
+
+type CreateUserAccessTokenForbidden ResponseGenericError
+
+func (*CreateUserAccessTokenForbidden) createUserAccessTokenRes() {}
+
+type CreateUserAccessTokenInternalServerError ResponseGenericError
+
+func (*CreateUserAccessTokenInternalServerError) createUserAccessTokenRes() {}
+
+type CreateUserAccessTokenNotFound ResponseGenericError
+
+func (*CreateUserAccessTokenNotFound) createUserAccessTokenRes() {}
+
+type CreateUserAccessTokenUnauthorized ResponseGenericError
+
+func (*CreateUserAccessTokenUnauthorized) createUserAccessTokenRes() {}
+
+type CreateUserBadRequest ResponseGenericError
+
+func (*CreateUserBadRequest) createUserRes() {}
+
+type CreateUserConflict ResponseGenericError
+
+func (*CreateUserConflict) createUserRes() {}
+
+type CreateUserForbidden ResponseGenericError
+
+func (*CreateUserForbidden) createUserRes() {}
+
+type CreateUserInternalServerError ResponseGenericError
+
+func (*CreateUserInternalServerError) createUserRes() {}
+
+type CreateUserUnauthorized ResponseGenericError
+
+func (*CreateUserUnauthorized) createUserRes() {}
+
+type DeleteUserAccessTokenBadRequest ResponseGenericError
+
+func (*DeleteUserAccessTokenBadRequest) deleteUserAccessTokenRes() {}
+
+type DeleteUserAccessTokenForbidden ResponseGenericError
+
+func (*DeleteUserAccessTokenForbidden) deleteUserAccessTokenRes() {}
+
+type DeleteUserAccessTokenInternalServerError ResponseGenericError
+
+func (*DeleteUserAccessTokenInternalServerError) deleteUserAccessTokenRes() {}
+
+type DeleteUserAccessTokenNotFound ResponseGenericError
+
+func (*DeleteUserAccessTokenNotFound) deleteUserAccessTokenRes() {}
+
+type DeleteUserAccessTokenUnauthorized ResponseGenericError
+
+func (*DeleteUserAccessTokenUnauthorized) deleteUserAccessTokenRes() {}
+
+type DeleteUserBadRequest ResponseGenericError
+
+func (*DeleteUserBadRequest) deleteUserRes() {}
+
+type DeleteUserForbidden ResponseGenericError
+
+func (*DeleteUserForbidden) deleteUserRes() {}
+
+type DeleteUserInternalServerError ResponseGenericError
+
+func (*DeleteUserInternalServerError) deleteUserRes() {}
+
+type DeleteUserNotFound ResponseGenericError
+
+func (*DeleteUserNotFound) deleteUserRes() {}
+
+type DeleteUserUnauthorized ResponseGenericError
+
+func (*DeleteUserUnauthorized) deleteUserRes() {}
+
+type GetUserBadRequest ResponseGenericError
+
+func (*GetUserBadRequest) getUserRes() {}
+
+type GetUserForbidden ResponseGenericError
+
+func (*GetUserForbidden) getUserRes() {}
+
+type GetUserInternalServerError ResponseGenericError
+
+func (*GetUserInternalServerError) getUserRes() {}
+
+type GetUserNotFound ResponseGenericError
+
+func (*GetUserNotFound) getUserRes() {}
+
+type GetUserUnauthorized ResponseGenericError
+
+func (*GetUserUnauthorized) getUserRes() {}
+
+type ListUserAccessTokensBadRequest ResponseGenericError
+
+func (*ListUserAccessTokensBadRequest) listUserAccessTokensRes() {}
+
+type ListUserAccessTokensForbidden ResponseGenericError
+
+func (*ListUserAccessTokensForbidden) listUserAccessTokensRes() {}
+
+type ListUserAccessTokensInternalServerError ResponseGenericError
+
+func (*ListUserAccessTokensInternalServerError) listUserAccessTokensRes() {}
+
+type ListUserAccessTokensNotFound ResponseGenericError
+
+func (*ListUserAccessTokensNotFound) listUserAccessTokensRes() {}
+
+type ListUserAccessTokensOKApplicationJSON []ResponseAccessToken
+
+func (*ListUserAccessTokensOKApplicationJSON) listUserAccessTokensRes() {}
+
+type ListUserAccessTokensUnauthorized ResponseGenericError
+
+func (*ListUserAccessTokensUnauthorized) listUserAccessTokensRes() {}
+
+type ListUsersBadRequest ResponseGenericError
+
+func (*ListUsersBadRequest) listUsersRes() {}
+
+type ListUsersForbidden ResponseGenericError
+
+func (*ListUsersForbidden) listUsersRes() {}
+
+type ListUsersInternalServerError ResponseGenericError
+
+func (*ListUsersInternalServerError) listUsersRes() {}
+
+type ListUsersOKApplicationJSON []ResponseUser
+
+func (*ListUsersOKApplicationJSON) listUsersRes() {}
+
+type ListUsersUnauthorized ResponseGenericError
+
+func (*ListUsersUnauthorized) listUsersRes() {}
+
+// NewOptAttributeAccessTokenID returns new OptAttributeAccessTokenID with value set to v.
+func NewOptAttributeAccessTokenID(v AttributeAccessTokenID) OptAttributeAccessTokenID {
+	return OptAttributeAccessTokenID{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAttributeAccessTokenID is optional AttributeAccessTokenID.
+type OptAttributeAccessTokenID struct {
+	Value AttributeAccessTokenID
+	Set   bool
+}
+
+// IsSet returns true if OptAttributeAccessTokenID was set.
+func (o OptAttributeAccessTokenID) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAttributeAccessTokenID) Reset() {
+	var v AttributeAccessTokenID
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAttributeAccessTokenID) SetTo(v AttributeAccessTokenID) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAttributeAccessTokenID) Get() (v AttributeAccessTokenID, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAttributeAccessTokenID) Or(d AttributeAccessTokenID) AttributeAccessTokenID {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAttributeAccessTokenState returns new OptAttributeAccessTokenState with value set to v.
+func NewOptAttributeAccessTokenState(v AttributeAccessTokenState) OptAttributeAccessTokenState {
+	return OptAttributeAccessTokenState{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAttributeAccessTokenState is optional AttributeAccessTokenState.
+type OptAttributeAccessTokenState struct {
+	Value AttributeAccessTokenState
+	Set   bool
+}
+
+// IsSet returns true if OptAttributeAccessTokenState was set.
+func (o OptAttributeAccessTokenState) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAttributeAccessTokenState) Reset() {
+	var v AttributeAccessTokenState
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAttributeAccessTokenState) SetTo(v AttributeAccessTokenState) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAttributeAccessTokenState) Get() (v AttributeAccessTokenState, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAttributeAccessTokenState) Or(d AttributeAccessTokenState) AttributeAccessTokenState {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAttributeAccessTokenString returns new OptAttributeAccessTokenString with value set to v.
+func NewOptAttributeAccessTokenString(v AttributeAccessTokenString) OptAttributeAccessTokenString {
+	return OptAttributeAccessTokenString{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAttributeAccessTokenString is optional AttributeAccessTokenString.
+type OptAttributeAccessTokenString struct {
+	Value AttributeAccessTokenString
+	Set   bool
+}
+
+// IsSet returns true if OptAttributeAccessTokenString was set.
+func (o OptAttributeAccessTokenString) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAttributeAccessTokenString) Reset() {
+	var v AttributeAccessTokenString
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAttributeAccessTokenString) SetTo(v AttributeAccessTokenString) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAttributeAccessTokenString) Get() (v AttributeAccessTokenString, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAttributeAccessTokenString) Or(d AttributeAccessTokenString) AttributeAccessTokenString {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAttributeHeaderLocation returns new OptAttributeHeaderLocation with value set to v.
+func NewOptAttributeHeaderLocation(v AttributeHeaderLocation) OptAttributeHeaderLocation {
+	return OptAttributeHeaderLocation{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAttributeHeaderLocation is optional AttributeHeaderLocation.
+type OptAttributeHeaderLocation struct {
+	Value AttributeHeaderLocation
+	Set   bool
+}
+
+// IsSet returns true if OptAttributeHeaderLocation was set.
+func (o OptAttributeHeaderLocation) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAttributeHeaderLocation) Reset() {
+	var v AttributeHeaderLocation
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAttributeHeaderLocation) SetTo(v AttributeHeaderLocation) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAttributeHeaderLocation) Get() (v AttributeHeaderLocation, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAttributeHeaderLocation) Or(d AttributeHeaderLocation) AttributeHeaderLocation {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// Ref: #/components/schemas/ResponseAccessToken
+type ResponseAccessToken struct {
+	ID    OptAttributeAccessTokenID    `json:"id"`
+	State OptAttributeAccessTokenState `json:"state"`
+}
+
+// GetID returns the value of ID.
+func (s *ResponseAccessToken) GetID() OptAttributeAccessTokenID {
+	return s.ID
+}
+
+// GetState returns the value of State.
+func (s *ResponseAccessToken) GetState() OptAttributeAccessTokenState {
+	return s.State
+}
+
+// SetID sets the value of ID.
+func (s *ResponseAccessToken) SetID(val OptAttributeAccessTokenID) {
+	s.ID = val
+}
+
+// SetState sets the value of State.
+func (s *ResponseAccessToken) SetState(val OptAttributeAccessTokenState) {
+	s.State = val
+}
+
+func (*ResponseAccessToken) deleteUserAccessTokenRes() {}
+func (*ResponseAccessToken) updateUserAccessTokenRes() {}
+
+// Ref: #/components/schemas/ResponseAccessTokenCreate
+type ResponseAccessTokenCreate struct {
+	AccessToken OptAttributeAccessTokenString `json:"accessToken"`
+	ID          OptAttributeAccessTokenID     `json:"id"`
+	State       OptAttributeAccessTokenState  `json:"state"`
+}
+
+// GetAccessToken returns the value of AccessToken.
+func (s *ResponseAccessTokenCreate) GetAccessToken() OptAttributeAccessTokenString {
+	return s.AccessToken
+}
+
+// GetID returns the value of ID.
+func (s *ResponseAccessTokenCreate) GetID() OptAttributeAccessTokenID {
+	return s.ID
+}
+
+// GetState returns the value of State.
+func (s *ResponseAccessTokenCreate) GetState() OptAttributeAccessTokenState {
+	return s.State
+}
+
+// SetAccessToken sets the value of AccessToken.
+func (s *ResponseAccessTokenCreate) SetAccessToken(val OptAttributeAccessTokenString) {
+	s.AccessToken = val
+}
+
+// SetID sets the value of ID.
+func (s *ResponseAccessTokenCreate) SetID(val OptAttributeAccessTokenID) {
+	s.ID = val
+}
+
+// SetState sets the value of State.
+func (s *ResponseAccessTokenCreate) SetState(val OptAttributeAccessTokenState) {
+	s.State = val
+}
+
+func (*ResponseAccessTokenCreate) createUserAccessTokenRes() {}
+
+// Ref: #/components/schemas/ResponseGenericError
+type ResponseGenericError struct {
+	// A unique error code for programmatic handling.
+	Code int32 `json:"code"`
+	// A human-readable error message.
+	Message string `json:"message"`
+}
+
+// GetCode returns the value of Code.
+func (s *ResponseGenericError) GetCode() int32 {
+	return s.Code
+}
+
+// GetMessage returns the value of Message.
+func (s *ResponseGenericError) GetMessage() string {
+	return s.Message
+}
+
+// SetCode sets the value of Code.
+func (s *ResponseGenericError) SetCode(val int32) {
+	s.Code = val
+}
+
+// SetMessage sets the value of Message.
+func (s *ResponseGenericError) SetMessage(val string) {
+	s.Message = val
+}
+
+// Merged schema.
+// Ref: #/components/schemas/ResponseUser
+type ResponseUser struct {
+	Name AttributeUserName `json:"name"`
+	Type AttributeUserType `json:"type"`
+	ID   AttributeUserID   `json:"id"`
+}
+
+// GetName returns the value of Name.
+func (s *ResponseUser) GetName() AttributeUserName {
+	return s.Name
+}
+
+// GetType returns the value of Type.
+func (s *ResponseUser) GetType() AttributeUserType {
+	return s.Type
+}
+
+// GetID returns the value of ID.
+func (s *ResponseUser) GetID() AttributeUserID {
+	return s.ID
+}
+
+// SetName sets the value of Name.
+func (s *ResponseUser) SetName(val AttributeUserName) {
+	s.Name = val
+}
+
+// SetType sets the value of Type.
+func (s *ResponseUser) SetType(val AttributeUserType) {
+	s.Type = val
+}
+
+// SetID sets the value of ID.
+func (s *ResponseUser) SetID(val AttributeUserID) {
+	s.ID = val
+}
+
+func (*ResponseUser) deleteUserRes() {}
+func (*ResponseUser) getUserRes()    {}
+
+type UpdateUserAccessTokenBadRequest ResponseGenericError
+
+func (*UpdateUserAccessTokenBadRequest) updateUserAccessTokenRes() {}
+
+type UpdateUserAccessTokenForbidden ResponseGenericError
+
+func (*UpdateUserAccessTokenForbidden) updateUserAccessTokenRes() {}
+
+type UpdateUserAccessTokenInternalServerError ResponseGenericError
+
+func (*UpdateUserAccessTokenInternalServerError) updateUserAccessTokenRes() {}
+
+type UpdateUserAccessTokenNotFound ResponseGenericError
+
+func (*UpdateUserAccessTokenNotFound) updateUserAccessTokenRes() {}
+
+type UpdateUserAccessTokenUnauthorized ResponseGenericError
+
+func (*UpdateUserAccessTokenUnauthorized) updateUserAccessTokenRes() {}
+
+// Ref: #/components/schemas/User
+type User struct {
+	Name AttributeUserName `json:"name"`
+	Type AttributeUserType `json:"type"`
+}
+
+// GetName returns the value of Name.
+func (s *User) GetName() AttributeUserName {
+	return s.Name
+}
+
+// GetType returns the value of Type.
+func (s *User) GetType() AttributeUserType {
+	return s.Type
+}
+
+// SetName sets the value of Name.
+func (s *User) SetName(val AttributeUserName) {
+	s.Name = val
+}
+
+// SetType sets the value of Type.
+func (s *User) SetType(val AttributeUserType) {
+	s.Type = val
+}
+
+// UserCreateHeaders wraps ResponseUser with response headers.
+type UserCreateHeaders struct {
+	Location OptAttributeHeaderLocation
+	Response ResponseUser
+}
+
+// GetLocation returns the value of Location.
+func (s *UserCreateHeaders) GetLocation() OptAttributeHeaderLocation {
+	return s.Location
+}
+
+// GetResponse returns the value of Response.
+func (s *UserCreateHeaders) GetResponse() ResponseUser {
+	return s.Response
+}
+
+// SetLocation sets the value of Location.
+func (s *UserCreateHeaders) SetLocation(val OptAttributeHeaderLocation) {
+	s.Location = val
+}
+
+// SetResponse sets the value of Response.
+func (s *UserCreateHeaders) SetResponse(val ResponseUser) {
+	s.Response = val
+}
+
+func (*UserCreateHeaders) createUserRes() {}

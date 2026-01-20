@@ -2,14 +2,14 @@
 # api generation
 #
 generate:
-	go generate ./tools/v0/... && go mod tidy
+	go generate ./tools/... && go mod tidy
 
 #
-# api viewing
+# swagger api viewing locally
 #
-view:
+swagger:
 	docker run \
 		-p 8080:8080 \
 		-e SWAGGER_JSON=/config/openapi.yaml \
-		-v $$(pwd)/tools/v0/api.yaml:/config/openapi.yaml \
+		-v $$(pwd)/tools/v0.yaml:/config/openapi.yaml \
 		swaggerapi/swagger-ui

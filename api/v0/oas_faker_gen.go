@@ -3,8 +3,99 @@
 package api
 
 // SetFake set fake values.
+func (s *AttributeAccessTokenID) SetFake() {
+	var unwrapped int64
+	{
+		unwrapped = int64(0)
+	}
+	*s = AttributeAccessTokenID(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *AttributeAccessTokenState) SetFake() {
+	*s = AttributeAccessTokenStateActive
+}
+
+// SetFake set fake values.
+func (s *AttributeAccessTokenString) SetFake() {
+	var unwrapped string
+	{
+		unwrapped = "string"
+	}
+	*s = AttributeAccessTokenString(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *AttributeUserID) SetFake() {
+	var unwrapped int64
+	{
+		unwrapped = int64(0)
+	}
+	*s = AttributeUserID(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *AttributeUserName) SetFake() {
+	var unwrapped string
+	{
+		unwrapped = "string"
+	}
+	*s = AttributeUserName(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *AttributeUserType) SetFake() {
+	*s = AttributeUserTypeLocal
+}
+
+// SetFake set fake values.
+func (s *CreateUserAccessTokenBadRequest) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateUserAccessTokenBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateUserAccessTokenForbidden) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateUserAccessTokenForbidden(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateUserAccessTokenInternalServerError) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateUserAccessTokenInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateUserAccessTokenNotFound) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateUserAccessTokenNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateUserAccessTokenUnauthorized) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateUserAccessTokenUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
 func (s *CreateUserBadRequest) SetFake() {
-	var unwrapped Error
+	var unwrapped ResponseGenericError
 	{
 		unwrapped.SetFake()
 	}
@@ -13,7 +104,7 @@ func (s *CreateUserBadRequest) SetFake() {
 
 // SetFake set fake values.
 func (s *CreateUserConflict) SetFake() {
-	var unwrapped Error
+	var unwrapped ResponseGenericError
 	{
 		unwrapped.SetFake()
 	}
@@ -22,7 +113,7 @@ func (s *CreateUserConflict) SetFake() {
 
 // SetFake set fake values.
 func (s *CreateUserForbidden) SetFake() {
-	var unwrapped Error
+	var unwrapped ResponseGenericError
 	{
 		unwrapped.SetFake()
 	}
@@ -31,7 +122,7 @@ func (s *CreateUserForbidden) SetFake() {
 
 // SetFake set fake values.
 func (s *CreateUserInternalServerError) SetFake() {
-	var unwrapped Error
+	var unwrapped ResponseGenericError
 	{
 		unwrapped.SetFake()
 	}
@@ -40,7 +131,7 @@ func (s *CreateUserInternalServerError) SetFake() {
 
 // SetFake set fake values.
 func (s *CreateUserUnauthorized) SetFake() {
-	var unwrapped Error
+	var unwrapped ResponseGenericError
 	{
 		unwrapped.SetFake()
 	}
@@ -48,8 +139,53 @@ func (s *CreateUserUnauthorized) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *DeleteUserAccessTokenBadRequest) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = DeleteUserAccessTokenBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *DeleteUserAccessTokenForbidden) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = DeleteUserAccessTokenForbidden(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *DeleteUserAccessTokenInternalServerError) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = DeleteUserAccessTokenInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *DeleteUserAccessTokenNotFound) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = DeleteUserAccessTokenNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *DeleteUserAccessTokenUnauthorized) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = DeleteUserAccessTokenUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
 func (s *DeleteUserBadRequest) SetFake() {
-	var unwrapped Error
+	var unwrapped ResponseGenericError
 	{
 		unwrapped.SetFake()
 	}
@@ -58,7 +194,7 @@ func (s *DeleteUserBadRequest) SetFake() {
 
 // SetFake set fake values.
 func (s *DeleteUserForbidden) SetFake() {
-	var unwrapped Error
+	var unwrapped ResponseGenericError
 	{
 		unwrapped.SetFake()
 	}
@@ -67,7 +203,7 @@ func (s *DeleteUserForbidden) SetFake() {
 
 // SetFake set fake values.
 func (s *DeleteUserInternalServerError) SetFake() {
-	var unwrapped Error
+	var unwrapped ResponseGenericError
 	{
 		unwrapped.SetFake()
 	}
@@ -76,7 +212,7 @@ func (s *DeleteUserInternalServerError) SetFake() {
 
 // SetFake set fake values.
 func (s *DeleteUserNotFound) SetFake() {
-	var unwrapped Error
+	var unwrapped ResponseGenericError
 	{
 		unwrapped.SetFake()
 	}
@@ -85,7 +221,7 @@ func (s *DeleteUserNotFound) SetFake() {
 
 // SetFake set fake values.
 func (s *DeleteUserUnauthorized) SetFake() {
-	var unwrapped Error
+	var unwrapped ResponseGenericError
 	{
 		unwrapped.SetFake()
 	}
@@ -93,7 +229,225 @@ func (s *DeleteUserUnauthorized) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *Error) SetFake() {
+func (s *GetUserBadRequest) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = GetUserBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *GetUserForbidden) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = GetUserForbidden(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *GetUserInternalServerError) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = GetUserInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *GetUserNotFound) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = GetUserNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *GetUserUnauthorized) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = GetUserUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUserAccessTokensBadRequest) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListUserAccessTokensBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUserAccessTokensForbidden) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListUserAccessTokensForbidden(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUserAccessTokensInternalServerError) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListUserAccessTokensInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUserAccessTokensNotFound) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListUserAccessTokensNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUserAccessTokensOKApplicationJSON) SetFake() {
+	var unwrapped []ResponseAccessToken
+	{
+		unwrapped = nil
+		for i := 0; i < 0; i++ {
+			var elem ResponseAccessToken
+			{
+				elem.SetFake()
+			}
+			unwrapped = append(unwrapped, elem)
+		}
+	}
+	*s = ListUserAccessTokensOKApplicationJSON(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUserAccessTokensUnauthorized) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListUserAccessTokensUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUsersBadRequest) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListUsersBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUsersForbidden) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListUsersForbidden(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUsersInternalServerError) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListUsersInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUsersOKApplicationJSON) SetFake() {
+	var unwrapped []ResponseUser
+	{
+		unwrapped = nil
+		for i := 0; i < 0; i++ {
+			var elem ResponseUser
+			{
+				elem.SetFake()
+			}
+			unwrapped = append(unwrapped, elem)
+		}
+	}
+	*s = ListUsersOKApplicationJSON(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUsersUnauthorized) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListUsersUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *OptAttributeAccessTokenID) SetFake() {
+	var elem AttributeAccessTokenID
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAttributeAccessTokenState) SetFake() {
+	var elem AttributeAccessTokenState
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAttributeAccessTokenString) SetFake() {
+	var elem AttributeAccessTokenString
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *ResponseAccessToken) SetFake() {
+	{
+		{
+			s.ID.SetFake()
+		}
+	}
+	{
+		{
+			s.State.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ResponseAccessTokenCreate) SetFake() {
+	{
+		{
+			s.AccessToken.SetFake()
+		}
+	}
+	{
+		{
+			s.ID.SetFake()
+		}
+	}
+	{
+		{
+			s.State.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ResponseGenericError) SetFake() {
 	{
 		{
 			s.Code = int32(0)
@@ -107,136 +461,7 @@ func (s *Error) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *GetUserBadRequest) SetFake() {
-	var unwrapped Error
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUserForbidden) SetFake() {
-	var unwrapped Error
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserForbidden(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUserInternalServerError) SetFake() {
-	var unwrapped Error
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUserNotFound) SetFake() {
-	var unwrapped Error
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUserUnauthorized) SetFake() {
-	var unwrapped Error
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *ListUsersBadRequest) SetFake() {
-	var unwrapped Error
-	{
-		unwrapped.SetFake()
-	}
-	*s = ListUsersBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *ListUsersForbidden) SetFake() {
-	var unwrapped Error
-	{
-		unwrapped.SetFake()
-	}
-	*s = ListUsersForbidden(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *ListUsersInternalServerError) SetFake() {
-	var unwrapped Error
-	{
-		unwrapped.SetFake()
-	}
-	*s = ListUsersInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *ListUsersOKApplicationJSON) SetFake() {
-	var unwrapped []UserResponse
-	{
-		unwrapped = nil
-		for i := 0; i < 0; i++ {
-			var elem UserResponse
-			{
-				elem.SetFake()
-			}
-			unwrapped = append(unwrapped, elem)
-		}
-	}
-	*s = ListUsersOKApplicationJSON(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *ListUsersUnauthorized) SetFake() {
-	var unwrapped Error
-	{
-		unwrapped.SetFake()
-	}
-	*s = ListUsersUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *User) SetFake() {
-	{
-		{
-			s.Name.SetFake()
-		}
-	}
-	{
-		{
-			s.Type.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *UserID) SetFake() {
-	var unwrapped int64
-	{
-		unwrapped = int64(0)
-	}
-	*s = UserID(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UserName) SetFake() {
-	var unwrapped string
-	{
-		unwrapped = "string"
-	}
-	*s = UserName(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UserResponse) SetFake() {
+func (s *ResponseUser) SetFake() {
 	{
 		{
 			s.Name.SetFake()
@@ -255,6 +480,60 @@ func (s *UserResponse) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *UserType) SetFake() {
-	*s = UserTypeLocal
+func (s *UpdateUserAccessTokenBadRequest) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateUserAccessTokenBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateUserAccessTokenForbidden) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateUserAccessTokenForbidden(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateUserAccessTokenInternalServerError) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateUserAccessTokenInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateUserAccessTokenNotFound) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateUserAccessTokenNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateUserAccessTokenUnauthorized) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateUserAccessTokenUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *User) SetFake() {
+	{
+		{
+			s.Name.SetFake()
+		}
+	}
+	{
+		{
+			s.Type.SetFake()
+		}
+	}
 }

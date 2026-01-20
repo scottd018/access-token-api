@@ -14,10 +14,83 @@ import (
 	"github.com/ogen-go/ogen/validate"
 )
 
+// CreateUserAccessTokenParams is parameters of createUserAccessToken operation.
+type CreateUserAccessTokenParams struct {
+	// The unique identifier of the user.
+	UserId AttributeUserID
+}
+
+func unpackCreateUserAccessTokenParams(packed middleware.Parameters) (params CreateUserAccessTokenParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "userId",
+			In:   "path",
+		}
+		params.UserId = packed[key].(AttributeUserID)
+	}
+	return params
+}
+
+func decodeCreateUserAccessTokenParams(args [1]string, argsEscaped bool, r *http.Request) (params CreateUserAccessTokenParams, _ error) {
+	// Decode path: userId.
+	if err := func() error {
+		param := args[0]
+		if argsEscaped {
+			unescaped, err := url.PathUnescape(args[0])
+			if err != nil {
+				return errors.Wrap(err, "unescape path")
+			}
+			param = unescaped
+		}
+		if len(param) > 0 {
+			d := uri.NewPathDecoder(uri.PathDecoderConfig{
+				Param:   "userId",
+				Value:   param,
+				Style:   uri.PathStyleSimple,
+				Explode: false,
+			})
+
+			if err := func() error {
+				var paramsDotUserIdVal int64
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToInt64(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotUserIdVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.UserId = AttributeUserID(paramsDotUserIdVal)
+				return nil
+			}(); err != nil {
+				return err
+			}
+		} else {
+			return validate.ErrFieldRequired
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "userId",
+			In:   "path",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
 // DeleteUserParams is parameters of deleteUser operation.
 type DeleteUserParams struct {
 	// The unique identifier of the user.
-	UserId UserID
+	UserId AttributeUserID
 }
 
 func unpackDeleteUserParams(packed middleware.Parameters) (params DeleteUserParams) {
@@ -26,7 +99,7 @@ func unpackDeleteUserParams(packed middleware.Parameters) (params DeleteUserPara
 			Name: "userId",
 			In:   "path",
 		}
-		params.UserId = packed[key].(UserID)
+		params.UserId = packed[key].(AttributeUserID)
 	}
 	return params
 }
@@ -68,7 +141,7 @@ func decodeDeleteUserParams(args [1]string, argsEscaped bool, r *http.Request) (
 				}(); err != nil {
 					return err
 				}
-				params.UserId = UserID(paramsDotUserIdVal)
+				params.UserId = AttributeUserID(paramsDotUserIdVal)
 				return nil
 			}(); err != nil {
 				return err
@@ -87,10 +160,144 @@ func decodeDeleteUserParams(args [1]string, argsEscaped bool, r *http.Request) (
 	return params, nil
 }
 
+// DeleteUserAccessTokenParams is parameters of deleteUserAccessToken operation.
+type DeleteUserAccessTokenParams struct {
+	// The unique identifier of the user.
+	UserId AttributeUserID
+	// The unique identifier of the access token.
+	AccessTokenId AttributeAccessTokenID
+}
+
+func unpackDeleteUserAccessTokenParams(packed middleware.Parameters) (params DeleteUserAccessTokenParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "userId",
+			In:   "path",
+		}
+		params.UserId = packed[key].(AttributeUserID)
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "accessTokenId",
+			In:   "path",
+		}
+		params.AccessTokenId = packed[key].(AttributeAccessTokenID)
+	}
+	return params
+}
+
+func decodeDeleteUserAccessTokenParams(args [2]string, argsEscaped bool, r *http.Request) (params DeleteUserAccessTokenParams, _ error) {
+	// Decode path: userId.
+	if err := func() error {
+		param := args[0]
+		if argsEscaped {
+			unescaped, err := url.PathUnescape(args[0])
+			if err != nil {
+				return errors.Wrap(err, "unescape path")
+			}
+			param = unescaped
+		}
+		if len(param) > 0 {
+			d := uri.NewPathDecoder(uri.PathDecoderConfig{
+				Param:   "userId",
+				Value:   param,
+				Style:   uri.PathStyleSimple,
+				Explode: false,
+			})
+
+			if err := func() error {
+				var paramsDotUserIdVal int64
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToInt64(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotUserIdVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.UserId = AttributeUserID(paramsDotUserIdVal)
+				return nil
+			}(); err != nil {
+				return err
+			}
+		} else {
+			return validate.ErrFieldRequired
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "userId",
+			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode path: accessTokenId.
+	if err := func() error {
+		param := args[1]
+		if argsEscaped {
+			unescaped, err := url.PathUnescape(args[1])
+			if err != nil {
+				return errors.Wrap(err, "unescape path")
+			}
+			param = unescaped
+		}
+		if len(param) > 0 {
+			d := uri.NewPathDecoder(uri.PathDecoderConfig{
+				Param:   "accessTokenId",
+				Value:   param,
+				Style:   uri.PathStyleSimple,
+				Explode: false,
+			})
+
+			if err := func() error {
+				var paramsDotAccessTokenIdVal int64
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToInt64(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotAccessTokenIdVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.AccessTokenId = AttributeAccessTokenID(paramsDotAccessTokenIdVal)
+				return nil
+			}(); err != nil {
+				return err
+			}
+		} else {
+			return validate.ErrFieldRequired
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "accessTokenId",
+			In:   "path",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
 // GetUserParams is parameters of getUser operation.
 type GetUserParams struct {
 	// The unique identifier of the user.
-	UserId UserID
+	UserId AttributeUserID
 }
 
 func unpackGetUserParams(packed middleware.Parameters) (params GetUserParams) {
@@ -99,7 +306,7 @@ func unpackGetUserParams(packed middleware.Parameters) (params GetUserParams) {
 			Name: "userId",
 			In:   "path",
 		}
-		params.UserId = packed[key].(UserID)
+		params.UserId = packed[key].(AttributeUserID)
 	}
 	return params
 }
@@ -141,7 +348,7 @@ func decodeGetUserParams(args [1]string, argsEscaped bool, r *http.Request) (par
 				}(); err != nil {
 					return err
 				}
-				params.UserId = UserID(paramsDotUserIdVal)
+				params.UserId = AttributeUserID(paramsDotUserIdVal)
 				return nil
 			}(); err != nil {
 				return err
@@ -153,6 +360,213 @@ func decodeGetUserParams(args [1]string, argsEscaped bool, r *http.Request) (par
 	}(); err != nil {
 		return params, &ogenerrors.DecodeParamError{
 			Name: "userId",
+			In:   "path",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// ListUserAccessTokensParams is parameters of listUserAccessTokens operation.
+type ListUserAccessTokensParams struct {
+	// The unique identifier of the user.
+	UserId AttributeUserID
+}
+
+func unpackListUserAccessTokensParams(packed middleware.Parameters) (params ListUserAccessTokensParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "userId",
+			In:   "path",
+		}
+		params.UserId = packed[key].(AttributeUserID)
+	}
+	return params
+}
+
+func decodeListUserAccessTokensParams(args [1]string, argsEscaped bool, r *http.Request) (params ListUserAccessTokensParams, _ error) {
+	// Decode path: userId.
+	if err := func() error {
+		param := args[0]
+		if argsEscaped {
+			unescaped, err := url.PathUnescape(args[0])
+			if err != nil {
+				return errors.Wrap(err, "unescape path")
+			}
+			param = unescaped
+		}
+		if len(param) > 0 {
+			d := uri.NewPathDecoder(uri.PathDecoderConfig{
+				Param:   "userId",
+				Value:   param,
+				Style:   uri.PathStyleSimple,
+				Explode: false,
+			})
+
+			if err := func() error {
+				var paramsDotUserIdVal int64
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToInt64(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotUserIdVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.UserId = AttributeUserID(paramsDotUserIdVal)
+				return nil
+			}(); err != nil {
+				return err
+			}
+		} else {
+			return validate.ErrFieldRequired
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "userId",
+			In:   "path",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// UpdateUserAccessTokenParams is parameters of updateUserAccessToken operation.
+type UpdateUserAccessTokenParams struct {
+	// The unique identifier of the user.
+	UserId AttributeUserID
+	// The unique identifier of the access token.
+	AccessTokenId AttributeAccessTokenID
+}
+
+func unpackUpdateUserAccessTokenParams(packed middleware.Parameters) (params UpdateUserAccessTokenParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "userId",
+			In:   "path",
+		}
+		params.UserId = packed[key].(AttributeUserID)
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "accessTokenId",
+			In:   "path",
+		}
+		params.AccessTokenId = packed[key].(AttributeAccessTokenID)
+	}
+	return params
+}
+
+func decodeUpdateUserAccessTokenParams(args [2]string, argsEscaped bool, r *http.Request) (params UpdateUserAccessTokenParams, _ error) {
+	// Decode path: userId.
+	if err := func() error {
+		param := args[0]
+		if argsEscaped {
+			unescaped, err := url.PathUnescape(args[0])
+			if err != nil {
+				return errors.Wrap(err, "unescape path")
+			}
+			param = unescaped
+		}
+		if len(param) > 0 {
+			d := uri.NewPathDecoder(uri.PathDecoderConfig{
+				Param:   "userId",
+				Value:   param,
+				Style:   uri.PathStyleSimple,
+				Explode: false,
+			})
+
+			if err := func() error {
+				var paramsDotUserIdVal int64
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToInt64(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotUserIdVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.UserId = AttributeUserID(paramsDotUserIdVal)
+				return nil
+			}(); err != nil {
+				return err
+			}
+		} else {
+			return validate.ErrFieldRequired
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "userId",
+			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode path: accessTokenId.
+	if err := func() error {
+		param := args[1]
+		if argsEscaped {
+			unescaped, err := url.PathUnescape(args[1])
+			if err != nil {
+				return errors.Wrap(err, "unescape path")
+			}
+			param = unescaped
+		}
+		if len(param) > 0 {
+			d := uri.NewPathDecoder(uri.PathDecoderConfig{
+				Param:   "accessTokenId",
+				Value:   param,
+				Style:   uri.PathStyleSimple,
+				Explode: false,
+			})
+
+			if err := func() error {
+				var paramsDotAccessTokenIdVal int64
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToInt64(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotAccessTokenIdVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.AccessTokenId = AttributeAccessTokenID(paramsDotAccessTokenIdVal)
+				return nil
+			}(); err != nil {
+				return err
+			}
+		} else {
+			return validate.ErrFieldRequired
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "accessTokenId",
 			In:   "path",
 			Err:  err,
 		}

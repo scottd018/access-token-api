@@ -22,12 +22,30 @@ func (UnimplementedHandler) CreateUser(ctx context.Context, req *User) (r Create
 	return r, ht.ErrNotImplemented
 }
 
+// CreateUserAccessToken implements createUserAccessToken operation.
+//
+// Create an access token for an existing user.
+//
+// POST /users/{userId}/accessTokens
+func (UnimplementedHandler) CreateUserAccessToken(ctx context.Context, params CreateUserAccessTokenParams) (r CreateUserAccessTokenRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // DeleteUser implements deleteUser operation.
 //
 // Delete an existing user.
 //
 // DELETE /users/{userId}
 func (UnimplementedHandler) DeleteUser(ctx context.Context, params DeleteUserParams) (r DeleteUserRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// DeleteUserAccessToken implements deleteUserAccessToken operation.
+//
+// Delete access token for an existing user.
+//
+// DELETE /users/{userId}/accessTokens/{accessTokenId}
+func (UnimplementedHandler) DeleteUserAccessToken(ctx context.Context, params DeleteUserAccessTokenParams) (r DeleteUserAccessTokenRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -40,11 +58,29 @@ func (UnimplementedHandler) GetUser(ctx context.Context, params GetUserParams) (
 	return r, ht.ErrNotImplemented
 }
 
+// ListUserAccessTokens implements listUserAccessTokens operation.
+//
+// List access tokens for an existing user.
+//
+// GET /users/{userId}/accessTokens
+func (UnimplementedHandler) ListUserAccessTokens(ctx context.Context, params ListUserAccessTokensParams) (r ListUserAccessTokensRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // ListUsers implements listUsers operation.
 //
 // List existing users.
 //
 // GET /users
 func (UnimplementedHandler) ListUsers(ctx context.Context) (r ListUsersRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// UpdateUserAccessToken implements updateUserAccessToken operation.
+//
+// Update access token for an existing user.
+//
+// PATCH /users/{userId}/accessTokens/{accessTokenId}
+func (UnimplementedHandler) UpdateUserAccessToken(ctx context.Context, params UpdateUserAccessTokenParams) (r UpdateUserAccessTokenRes, _ error) {
 	return r, ht.ErrNotImplemented
 }

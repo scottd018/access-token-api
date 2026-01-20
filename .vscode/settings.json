@@ -1,0 +1,16 @@
+{
+  "yaml.schemas": {
+    "https://spec.openapis.org/oas/3.0/schema/2021-09-28": [
+      "tools/v0.yaml",
+    ],
+    // OpenAPI 3.1.x Schema (if you're using the latest version)
+    // "https://spec.openapis.org/oas/3.1/schema/2022-02-27": [
+    //   "tools/v1.yaml",
+    // ],
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true
+}

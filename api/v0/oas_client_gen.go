@@ -32,50 +32,50 @@ type Invoker interface {
 	//
 	// Create a new user.
 	//
-	// POST /users
-	CreateUser(ctx context.Context, request *User) (CreateUserRes, error)
+	// POST /api/v0/users
+	CreateUser(ctx context.Context, request *UserBase) (CreateUserRes, error)
 	// CreateUserAccessToken invokes createUserAccessToken operation.
 	//
 	// Create an access token for an existing user.
 	//
-	// POST /users/{userId}/accessTokens
+	// POST /api/v0/users/{userId}/accessTokens
 	CreateUserAccessToken(ctx context.Context, params CreateUserAccessTokenParams) (CreateUserAccessTokenRes, error)
 	// DeleteUser invokes deleteUser operation.
 	//
 	// Delete an existing user.
 	//
-	// DELETE /users/{userId}
+	// DELETE /api/v0/users/{userId}
 	DeleteUser(ctx context.Context, params DeleteUserParams) (DeleteUserRes, error)
 	// DeleteUserAccessToken invokes deleteUserAccessToken operation.
 	//
 	// Delete access token for an existing user.
 	//
-	// DELETE /users/{userId}/accessTokens/{accessTokenId}
+	// DELETE /api/v0/users/{userId}/accessTokens/{accessTokenId}
 	DeleteUserAccessToken(ctx context.Context, params DeleteUserAccessTokenParams) (DeleteUserAccessTokenRes, error)
 	// GetUser invokes getUser operation.
 	//
 	// Get an existing user.
 	//
-	// GET /users/{userId}
+	// GET /api/v0/users/{userId}
 	GetUser(ctx context.Context, params GetUserParams) (GetUserRes, error)
 	// ListUserAccessTokens invokes listUserAccessTokens operation.
 	//
 	// List access tokens for an existing user.
 	//
-	// GET /users/{userId}/accessTokens
+	// GET /api/v0/users/{userId}/accessTokens
 	ListUserAccessTokens(ctx context.Context, params ListUserAccessTokensParams) (ListUserAccessTokensRes, error)
 	// ListUsers invokes listUsers operation.
 	//
 	// List existing users.
 	//
-	// GET /users
+	// GET /api/v0/users
 	ListUsers(ctx context.Context) (ListUsersRes, error)
 	// UpdateUserAccessToken invokes updateUserAccessToken operation.
 	//
 	// Update access token for an existing user.
 	//
-	// PATCH /users/{userId}/accessTokens/{accessTokenId}
-	UpdateUserAccessToken(ctx context.Context, params UpdateUserAccessTokenParams) (UpdateUserAccessTokenRes, error)
+	// PATCH /api/v0/users/{userId}/accessTokens/{accessTokenId}
+	UpdateUserAccessToken(ctx context.Context, request *AccessTokenBase, params UpdateUserAccessTokenParams) (UpdateUserAccessTokenRes, error)
 }
 
 // Client implements OAS client.
@@ -142,13 +142,13 @@ func (c *Client) onResponse(ctx context.Context, resp *http.Response) error {
 //
 // Create a new user.
 //
-// POST /users
-func (c *Client) CreateUser(ctx context.Context, request *User) (CreateUserRes, error) {
+// POST /api/v0/users
+func (c *Client) CreateUser(ctx context.Context, request *UserBase) (CreateUserRes, error) {
 	res, err := c.sendCreateUser(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendCreateUser(ctx context.Context, request *User) (res CreateUserRes, err error) {
+func (c *Client) sendCreateUser(ctx context.Context, request *UserBase) (res CreateUserRes, err error) {
 	// Validate request before sending.
 	if err := func() error {
 		if err := request.Validate(); err != nil {
@@ -161,7 +161,7 @@ func (c *Client) sendCreateUser(ctx context.Context, request *User) (res CreateU
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createUser"),
 		semconv.HTTPRequestMethodKey.String("POST"),
-		semconv.URLTemplateKey.String("/users"),
+		semconv.URLTemplateKey.String("/api/v0/users"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
 
@@ -195,7 +195,7 @@ func (c *Client) sendCreateUser(ctx context.Context, request *User) (res CreateU
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [1]string
-	pathParts[0] = "/users"
+	pathParts[0] = "/api/v0/users"
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
@@ -235,7 +235,7 @@ func (c *Client) sendCreateUser(ctx context.Context, request *User) (res CreateU
 //
 // Create an access token for an existing user.
 //
-// POST /users/{userId}/accessTokens
+// POST /api/v0/users/{userId}/accessTokens
 func (c *Client) CreateUserAccessToken(ctx context.Context, params CreateUserAccessTokenParams) (CreateUserAccessTokenRes, error) {
 	res, err := c.sendCreateUserAccessToken(ctx, params)
 	return res, err
@@ -245,7 +245,7 @@ func (c *Client) sendCreateUserAccessToken(ctx context.Context, params CreateUse
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createUserAccessToken"),
 		semconv.HTTPRequestMethodKey.String("POST"),
-		semconv.URLTemplateKey.String("/users/{userId}/accessTokens"),
+		semconv.URLTemplateKey.String("/api/v0/users/{userId}/accessTokens"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
 
@@ -279,7 +279,7 @@ func (c *Client) sendCreateUserAccessToken(ctx context.Context, params CreateUse
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [3]string
-	pathParts[0] = "/users/"
+	pathParts[0] = "/api/v0/users/"
 	{
 		// Encode "userId" parameter.
 		e := uri.NewPathEncoder(uri.PathEncoderConfig{
@@ -338,7 +338,7 @@ func (c *Client) sendCreateUserAccessToken(ctx context.Context, params CreateUse
 //
 // Delete an existing user.
 //
-// DELETE /users/{userId}
+// DELETE /api/v0/users/{userId}
 func (c *Client) DeleteUser(ctx context.Context, params DeleteUserParams) (DeleteUserRes, error) {
 	res, err := c.sendDeleteUser(ctx, params)
 	return res, err
@@ -348,7 +348,7 @@ func (c *Client) sendDeleteUser(ctx context.Context, params DeleteUserParams) (r
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("deleteUser"),
 		semconv.HTTPRequestMethodKey.String("DELETE"),
-		semconv.URLTemplateKey.String("/users/{userId}"),
+		semconv.URLTemplateKey.String("/api/v0/users/{userId}"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
 
@@ -382,7 +382,7 @@ func (c *Client) sendDeleteUser(ctx context.Context, params DeleteUserParams) (r
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [2]string
-	pathParts[0] = "/users/"
+	pathParts[0] = "/api/v0/users/"
 	{
 		// Encode "userId" parameter.
 		e := uri.NewPathEncoder(uri.PathEncoderConfig{
@@ -440,7 +440,7 @@ func (c *Client) sendDeleteUser(ctx context.Context, params DeleteUserParams) (r
 //
 // Delete access token for an existing user.
 //
-// DELETE /users/{userId}/accessTokens/{accessTokenId}
+// DELETE /api/v0/users/{userId}/accessTokens/{accessTokenId}
 func (c *Client) DeleteUserAccessToken(ctx context.Context, params DeleteUserAccessTokenParams) (DeleteUserAccessTokenRes, error) {
 	res, err := c.sendDeleteUserAccessToken(ctx, params)
 	return res, err
@@ -450,7 +450,7 @@ func (c *Client) sendDeleteUserAccessToken(ctx context.Context, params DeleteUse
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("deleteUserAccessToken"),
 		semconv.HTTPRequestMethodKey.String("DELETE"),
-		semconv.URLTemplateKey.String("/users/{userId}/accessTokens/{accessTokenId}"),
+		semconv.URLTemplateKey.String("/api/v0/users/{userId}/accessTokens/{accessTokenId}"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
 
@@ -484,7 +484,7 @@ func (c *Client) sendDeleteUserAccessToken(ctx context.Context, params DeleteUse
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [4]string
-	pathParts[0] = "/users/"
+	pathParts[0] = "/api/v0/users/"
 	{
 		// Encode "userId" parameter.
 		e := uri.NewPathEncoder(uri.PathEncoderConfig{
@@ -564,7 +564,7 @@ func (c *Client) sendDeleteUserAccessToken(ctx context.Context, params DeleteUse
 //
 // Get an existing user.
 //
-// GET /users/{userId}
+// GET /api/v0/users/{userId}
 func (c *Client) GetUser(ctx context.Context, params GetUserParams) (GetUserRes, error) {
 	res, err := c.sendGetUser(ctx, params)
 	return res, err
@@ -574,7 +574,7 @@ func (c *Client) sendGetUser(ctx context.Context, params GetUserParams) (res Get
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getUser"),
 		semconv.HTTPRequestMethodKey.String("GET"),
-		semconv.URLTemplateKey.String("/users/{userId}"),
+		semconv.URLTemplateKey.String("/api/v0/users/{userId}"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
 
@@ -608,7 +608,7 @@ func (c *Client) sendGetUser(ctx context.Context, params GetUserParams) (res Get
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [2]string
-	pathParts[0] = "/users/"
+	pathParts[0] = "/api/v0/users/"
 	{
 		// Encode "userId" parameter.
 		e := uri.NewPathEncoder(uri.PathEncoderConfig{
@@ -666,7 +666,7 @@ func (c *Client) sendGetUser(ctx context.Context, params GetUserParams) (res Get
 //
 // List access tokens for an existing user.
 //
-// GET /users/{userId}/accessTokens
+// GET /api/v0/users/{userId}/accessTokens
 func (c *Client) ListUserAccessTokens(ctx context.Context, params ListUserAccessTokensParams) (ListUserAccessTokensRes, error) {
 	res, err := c.sendListUserAccessTokens(ctx, params)
 	return res, err
@@ -676,7 +676,7 @@ func (c *Client) sendListUserAccessTokens(ctx context.Context, params ListUserAc
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("listUserAccessTokens"),
 		semconv.HTTPRequestMethodKey.String("GET"),
-		semconv.URLTemplateKey.String("/users/{userId}/accessTokens"),
+		semconv.URLTemplateKey.String("/api/v0/users/{userId}/accessTokens"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
 
@@ -710,7 +710,7 @@ func (c *Client) sendListUserAccessTokens(ctx context.Context, params ListUserAc
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [3]string
-	pathParts[0] = "/users/"
+	pathParts[0] = "/api/v0/users/"
 	{
 		// Encode "userId" parameter.
 		e := uri.NewPathEncoder(uri.PathEncoderConfig{
@@ -769,7 +769,7 @@ func (c *Client) sendListUserAccessTokens(ctx context.Context, params ListUserAc
 //
 // List existing users.
 //
-// GET /users
+// GET /api/v0/users
 func (c *Client) ListUsers(ctx context.Context) (ListUsersRes, error) {
 	res, err := c.sendListUsers(ctx)
 	return res, err
@@ -779,7 +779,7 @@ func (c *Client) sendListUsers(ctx context.Context) (res ListUsersRes, err error
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("listUsers"),
 		semconv.HTTPRequestMethodKey.String("GET"),
-		semconv.URLTemplateKey.String("/users"),
+		semconv.URLTemplateKey.String("/api/v0/users"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
 
@@ -813,7 +813,7 @@ func (c *Client) sendListUsers(ctx context.Context) (res ListUsersRes, err error
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [1]string
-	pathParts[0] = "/users"
+	pathParts[0] = "/api/v0/users"
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
@@ -850,17 +850,26 @@ func (c *Client) sendListUsers(ctx context.Context) (res ListUsersRes, err error
 //
 // Update access token for an existing user.
 //
-// PATCH /users/{userId}/accessTokens/{accessTokenId}
-func (c *Client) UpdateUserAccessToken(ctx context.Context, params UpdateUserAccessTokenParams) (UpdateUserAccessTokenRes, error) {
-	res, err := c.sendUpdateUserAccessToken(ctx, params)
+// PATCH /api/v0/users/{userId}/accessTokens/{accessTokenId}
+func (c *Client) UpdateUserAccessToken(ctx context.Context, request *AccessTokenBase, params UpdateUserAccessTokenParams) (UpdateUserAccessTokenRes, error) {
+	res, err := c.sendUpdateUserAccessToken(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendUpdateUserAccessToken(ctx context.Context, params UpdateUserAccessTokenParams) (res UpdateUserAccessTokenRes, err error) {
+func (c *Client) sendUpdateUserAccessToken(ctx context.Context, request *AccessTokenBase, params UpdateUserAccessTokenParams) (res UpdateUserAccessTokenRes, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if err := request.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateUserAccessToken"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),
-		semconv.URLTemplateKey.String("/users/{userId}/accessTokens/{accessTokenId}"),
+		semconv.URLTemplateKey.String("/api/v0/users/{userId}/accessTokens/{accessTokenId}"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
 
@@ -894,7 +903,7 @@ func (c *Client) sendUpdateUserAccessToken(ctx context.Context, params UpdateUse
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [4]string
-	pathParts[0] = "/users/"
+	pathParts[0] = "/api/v0/users/"
 	{
 		// Encode "userId" parameter.
 		e := uri.NewPathEncoder(uri.PathEncoderConfig{
@@ -944,6 +953,9 @@ func (c *Client) sendUpdateUserAccessToken(ctx context.Context, params UpdateUse
 	r, err := ht.NewRequest(ctx, "PATCH", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeUpdateUserAccessTokenRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
 	}
 
 	if err := c.onRequest(ctx, r); err != nil {

@@ -49,9 +49,9 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			break
 		}
 		switch elem[0] {
-		case '/': // Prefix: "/users"
+		case '/': // Prefix: "/api/v0/users"
 
-			if l := len("/users"); len(elem) >= l && elem[0:l] == "/users" {
+			if l := len("/api/v0/users"); len(elem) >= l && elem[0:l] == "/api/v0/users" {
 				elem = elem[l:]
 			} else {
 				break
@@ -258,9 +258,9 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 			break
 		}
 		switch elem[0] {
-		case '/': // Prefix: "/users"
+		case '/': // Prefix: "/api/v0/users"
 
-			if l := len("/users"); len(elem) >= l && elem[0:l] == "/users" {
+			if l := len("/api/v0/users"); len(elem) >= l && elem[0:l] == "/api/v0/users" {
 				elem = elem[l:]
 			} else {
 				break
@@ -273,7 +273,7 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					r.summary = "List existing users"
 					r.operationID = "listUsers"
 					r.operationGroup = ""
-					r.pathPattern = "/users"
+					r.pathPattern = "/api/v0/users"
 					r.args = args
 					r.count = 0
 					return r, true
@@ -282,7 +282,7 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					r.summary = "Create a new user"
 					r.operationID = "createUser"
 					r.operationGroup = ""
-					r.pathPattern = "/users"
+					r.pathPattern = "/api/v0/users"
 					r.args = args
 					r.count = 0
 					return r, true
@@ -315,7 +315,7 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 						r.summary = "Delete an existing user"
 						r.operationID = "deleteUser"
 						r.operationGroup = ""
-						r.pathPattern = "/users/{userId}"
+						r.pathPattern = "/api/v0/users/{userId}"
 						r.args = args
 						r.count = 1
 						return r, true
@@ -324,7 +324,7 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 						r.summary = "Get an existing user"
 						r.operationID = "getUser"
 						r.operationGroup = ""
-						r.pathPattern = "/users/{userId}"
+						r.pathPattern = "/api/v0/users/{userId}"
 						r.args = args
 						r.count = 1
 						return r, true
@@ -348,7 +348,7 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 							r.summary = "List access tokens for an existing user"
 							r.operationID = "listUserAccessTokens"
 							r.operationGroup = ""
-							r.pathPattern = "/users/{userId}/accessTokens"
+							r.pathPattern = "/api/v0/users/{userId}/accessTokens"
 							r.args = args
 							r.count = 1
 							return r, true
@@ -357,7 +357,7 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 							r.summary = "Create an access token for an existing user"
 							r.operationID = "createUserAccessToken"
 							r.operationGroup = ""
-							r.pathPattern = "/users/{userId}/accessTokens"
+							r.pathPattern = "/api/v0/users/{userId}/accessTokens"
 							r.args = args
 							r.count = 1
 							return r, true
@@ -391,7 +391,7 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 								r.summary = "Delete access token for an existing user"
 								r.operationID = "deleteUserAccessToken"
 								r.operationGroup = ""
-								r.pathPattern = "/users/{userId}/accessTokens/{accessTokenId}"
+								r.pathPattern = "/api/v0/users/{userId}/accessTokens/{accessTokenId}"
 								r.args = args
 								r.count = 2
 								return r, true
@@ -400,7 +400,7 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 								r.summary = "Update access token for an existing user"
 								r.operationID = "updateUserAccessToken"
 								r.operationGroup = ""
-								r.pathPattern = "/users/{userId}/accessTokens/{accessTokenId}"
+								r.pathPattern = "/api/v0/users/{userId}/accessTokens/{accessTokenId}"
 								r.args = args
 								r.count = 2
 								return r, true

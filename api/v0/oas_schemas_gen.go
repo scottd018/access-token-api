@@ -8,6 +8,75 @@ import (
 	"github.com/go-faster/errors"
 )
 
+// Merged schema.
+// Ref: #/components/schemas/AccessToken
+type AccessToken struct {
+	ID          OptAttributeAccessTokenID     `json:"id"`
+	State       OptAttributeAccessTokenState  `json:"state"`
+	AccessToken OptAttributeAccessTokenString `json:"accessToken"`
+}
+
+// GetID returns the value of ID.
+func (s *AccessToken) GetID() OptAttributeAccessTokenID {
+	return s.ID
+}
+
+// GetState returns the value of State.
+func (s *AccessToken) GetState() OptAttributeAccessTokenState {
+	return s.State
+}
+
+// GetAccessToken returns the value of AccessToken.
+func (s *AccessToken) GetAccessToken() OptAttributeAccessTokenString {
+	return s.AccessToken
+}
+
+// SetID sets the value of ID.
+func (s *AccessToken) SetID(val OptAttributeAccessTokenID) {
+	s.ID = val
+}
+
+// SetState sets the value of State.
+func (s *AccessToken) SetState(val OptAttributeAccessTokenState) {
+	s.State = val
+}
+
+// SetAccessToken sets the value of AccessToken.
+func (s *AccessToken) SetAccessToken(val OptAttributeAccessTokenString) {
+	s.AccessToken = val
+}
+
+func (*AccessToken) createUserAccessTokenRes() {}
+
+// Ref: #/components/schemas/AccessTokenBase
+type AccessTokenBase struct {
+	ID    OptAttributeAccessTokenID    `json:"id"`
+	State OptAttributeAccessTokenState `json:"state"`
+}
+
+// GetID returns the value of ID.
+func (s *AccessTokenBase) GetID() OptAttributeAccessTokenID {
+	return s.ID
+}
+
+// GetState returns the value of State.
+func (s *AccessTokenBase) GetState() OptAttributeAccessTokenState {
+	return s.State
+}
+
+// SetID sets the value of ID.
+func (s *AccessTokenBase) SetID(val OptAttributeAccessTokenID) {
+	s.ID = val
+}
+
+// SetState sets the value of State.
+func (s *AccessTokenBase) SetState(val OptAttributeAccessTokenState) {
+	s.State = val
+}
+
+func (*AccessTokenBase) deleteUserAccessTokenRes() {}
+func (*AccessTokenBase) updateUserAccessTokenRes() {}
+
 type AttributeAccessTokenID int64
 
 // State of the access token.
@@ -141,6 +210,10 @@ type DeleteUserAccessTokenBadRequest ResponseGenericError
 
 func (*DeleteUserAccessTokenBadRequest) deleteUserAccessTokenRes() {}
 
+type DeleteUserAccessTokenConflict ResponseGenericError
+
+func (*DeleteUserAccessTokenConflict) deleteUserAccessTokenRes() {}
+
 type DeleteUserAccessTokenForbidden ResponseGenericError
 
 func (*DeleteUserAccessTokenForbidden) deleteUserAccessTokenRes() {}
@@ -213,7 +286,7 @@ type ListUserAccessTokensNotFound ResponseGenericError
 
 func (*ListUserAccessTokensNotFound) listUserAccessTokensRes() {}
 
-type ListUserAccessTokensOKApplicationJSON []ResponseAccessToken
+type ListUserAccessTokensOKApplicationJSON []AccessTokenBase
 
 func (*ListUserAccessTokensOKApplicationJSON) listUserAccessTokensRes() {}
 
@@ -233,7 +306,7 @@ type ListUsersInternalServerError ResponseGenericError
 
 func (*ListUsersInternalServerError) listUsersRes() {}
 
-type ListUsersOKApplicationJSON []ResponseUser
+type ListUsersOKApplicationJSON []User
 
 func (*ListUsersOKApplicationJSON) listUsersRes() {}
 
@@ -425,85 +498,10 @@ func (o OptAttributeHeaderLocation) Or(d AttributeHeaderLocation) AttributeHeade
 	return d
 }
 
-// Ref: #/components/schemas/ResponseAccessToken
-type ResponseAccessToken struct {
-	ID    OptAttributeAccessTokenID    `json:"id"`
-	State OptAttributeAccessTokenState `json:"state"`
-}
-
-// GetID returns the value of ID.
-func (s *ResponseAccessToken) GetID() OptAttributeAccessTokenID {
-	return s.ID
-}
-
-// GetState returns the value of State.
-func (s *ResponseAccessToken) GetState() OptAttributeAccessTokenState {
-	return s.State
-}
-
-// SetID sets the value of ID.
-func (s *ResponseAccessToken) SetID(val OptAttributeAccessTokenID) {
-	s.ID = val
-}
-
-// SetState sets the value of State.
-func (s *ResponseAccessToken) SetState(val OptAttributeAccessTokenState) {
-	s.State = val
-}
-
-func (*ResponseAccessToken) deleteUserAccessTokenRes() {}
-func (*ResponseAccessToken) updateUserAccessTokenRes() {}
-
-// Ref: #/components/schemas/ResponseAccessTokenCreate
-type ResponseAccessTokenCreate struct {
-	AccessToken OptAttributeAccessTokenString `json:"accessToken"`
-	ID          OptAttributeAccessTokenID     `json:"id"`
-	State       OptAttributeAccessTokenState  `json:"state"`
-}
-
-// GetAccessToken returns the value of AccessToken.
-func (s *ResponseAccessTokenCreate) GetAccessToken() OptAttributeAccessTokenString {
-	return s.AccessToken
-}
-
-// GetID returns the value of ID.
-func (s *ResponseAccessTokenCreate) GetID() OptAttributeAccessTokenID {
-	return s.ID
-}
-
-// GetState returns the value of State.
-func (s *ResponseAccessTokenCreate) GetState() OptAttributeAccessTokenState {
-	return s.State
-}
-
-// SetAccessToken sets the value of AccessToken.
-func (s *ResponseAccessTokenCreate) SetAccessToken(val OptAttributeAccessTokenString) {
-	s.AccessToken = val
-}
-
-// SetID sets the value of ID.
-func (s *ResponseAccessTokenCreate) SetID(val OptAttributeAccessTokenID) {
-	s.ID = val
-}
-
-// SetState sets the value of State.
-func (s *ResponseAccessTokenCreate) SetState(val OptAttributeAccessTokenState) {
-	s.State = val
-}
-
-func (*ResponseAccessTokenCreate) createUserAccessTokenRes() {}
-
 // Ref: #/components/schemas/ResponseGenericError
 type ResponseGenericError struct {
-	// A unique error code for programmatic handling.
-	Code int32 `json:"code"`
 	// A human-readable error message.
 	Message string `json:"message"`
-}
-
-// GetCode returns the value of Code.
-func (s *ResponseGenericError) GetCode() int32 {
-	return s.Code
 }
 
 // GetMessage returns the value of Message.
@@ -511,56 +509,10 @@ func (s *ResponseGenericError) GetMessage() string {
 	return s.Message
 }
 
-// SetCode sets the value of Code.
-func (s *ResponseGenericError) SetCode(val int32) {
-	s.Code = val
-}
-
 // SetMessage sets the value of Message.
 func (s *ResponseGenericError) SetMessage(val string) {
 	s.Message = val
 }
-
-// Merged schema.
-// Ref: #/components/schemas/ResponseUser
-type ResponseUser struct {
-	Name AttributeUserName `json:"name"`
-	Type AttributeUserType `json:"type"`
-	ID   AttributeUserID   `json:"id"`
-}
-
-// GetName returns the value of Name.
-func (s *ResponseUser) GetName() AttributeUserName {
-	return s.Name
-}
-
-// GetType returns the value of Type.
-func (s *ResponseUser) GetType() AttributeUserType {
-	return s.Type
-}
-
-// GetID returns the value of ID.
-func (s *ResponseUser) GetID() AttributeUserID {
-	return s.ID
-}
-
-// SetName sets the value of Name.
-func (s *ResponseUser) SetName(val AttributeUserName) {
-	s.Name = val
-}
-
-// SetType sets the value of Type.
-func (s *ResponseUser) SetType(val AttributeUserType) {
-	s.Type = val
-}
-
-// SetID sets the value of ID.
-func (s *ResponseUser) SetID(val AttributeUserID) {
-	s.ID = val
-}
-
-func (*ResponseUser) deleteUserRes() {}
-func (*ResponseUser) getUserRes()    {}
 
 type UpdateUserAccessTokenBadRequest ResponseGenericError
 
@@ -582,10 +534,12 @@ type UpdateUserAccessTokenUnauthorized ResponseGenericError
 
 func (*UpdateUserAccessTokenUnauthorized) updateUserAccessTokenRes() {}
 
+// Merged schema.
 // Ref: #/components/schemas/User
 type User struct {
 	Name AttributeUserName `json:"name"`
 	Type AttributeUserType `json:"type"`
+	ID   AttributeUserID   `json:"id"`
 }
 
 // GetName returns the value of Name.
@@ -598,6 +552,11 @@ func (s *User) GetType() AttributeUserType {
 	return s.Type
 }
 
+// GetID returns the value of ID.
+func (s *User) GetID() AttributeUserID {
+	return s.ID
+}
+
 // SetName sets the value of Name.
 func (s *User) SetName(val AttributeUserName) {
 	s.Name = val
@@ -608,10 +567,44 @@ func (s *User) SetType(val AttributeUserType) {
 	s.Type = val
 }
 
-// UserCreateHeaders wraps ResponseUser with response headers.
+// SetID sets the value of ID.
+func (s *User) SetID(val AttributeUserID) {
+	s.ID = val
+}
+
+func (*User) deleteUserRes() {}
+func (*User) getUserRes()    {}
+
+// Ref: #/components/schemas/UserBase
+type UserBase struct {
+	Name AttributeUserName `json:"name"`
+	Type AttributeUserType `json:"type"`
+}
+
+// GetName returns the value of Name.
+func (s *UserBase) GetName() AttributeUserName {
+	return s.Name
+}
+
+// GetType returns the value of Type.
+func (s *UserBase) GetType() AttributeUserType {
+	return s.Type
+}
+
+// SetName sets the value of Name.
+func (s *UserBase) SetName(val AttributeUserName) {
+	s.Name = val
+}
+
+// SetType sets the value of Type.
+func (s *UserBase) SetType(val AttributeUserType) {
+	s.Type = val
+}
+
+// UserCreateHeaders wraps User with response headers.
 type UserCreateHeaders struct {
 	Location OptAttributeHeaderLocation
-	Response ResponseUser
+	Response User
 }
 
 // GetLocation returns the value of Location.
@@ -620,7 +613,7 @@ func (s *UserCreateHeaders) GetLocation() OptAttributeHeaderLocation {
 }
 
 // GetResponse returns the value of Response.
-func (s *UserCreateHeaders) GetResponse() ResponseUser {
+func (s *UserCreateHeaders) GetResponse() User {
 	return s.Response
 }
 
@@ -630,7 +623,7 @@ func (s *UserCreateHeaders) SetLocation(val OptAttributeHeaderLocation) {
 }
 
 // SetResponse sets the value of Response.
-func (s *UserCreateHeaders) SetResponse(val ResponseUser) {
+func (s *UserCreateHeaders) SetResponse(val User) {
 	s.Response = val
 }
 

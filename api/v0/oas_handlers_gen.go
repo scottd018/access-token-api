@@ -37,14 +37,14 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // Create a new user.
 //
-// POST /users
+// POST /api/v0/users
 func (s *Server) handleCreateUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createUser"),
 		semconv.HTTPRequestMethodKey.String("POST"),
-		semconv.HTTPRouteKey.String("/users"),
+		semconv.HTTPRouteKey.String("/api/v0/users"),
 	}
 
 	// Start a span for this request.
@@ -139,7 +139,7 @@ func (s *Server) handleCreateUserRequest(args [0]string, argsEscaped bool, w htt
 		}
 
 		type (
-			Request  = *User
+			Request  = *UserBase
 			Params   = struct{}
 			Response = CreateUserRes
 		)
@@ -178,14 +178,14 @@ func (s *Server) handleCreateUserRequest(args [0]string, argsEscaped bool, w htt
 //
 // Create an access token for an existing user.
 //
-// POST /users/{userId}/accessTokens
+// POST /api/v0/users/{userId}/accessTokens
 func (s *Server) handleCreateUserAccessTokenRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createUserAccessToken"),
 		semconv.HTTPRequestMethodKey.String("POST"),
-		semconv.HTTPRouteKey.String("/users/{userId}/accessTokens"),
+		semconv.HTTPRouteKey.String("/api/v0/users/{userId}/accessTokens"),
 	}
 
 	// Start a span for this request.
@@ -319,14 +319,14 @@ func (s *Server) handleCreateUserAccessTokenRequest(args [1]string, argsEscaped 
 //
 // Delete an existing user.
 //
-// DELETE /users/{userId}
+// DELETE /api/v0/users/{userId}
 func (s *Server) handleDeleteUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("deleteUser"),
 		semconv.HTTPRequestMethodKey.String("DELETE"),
-		semconv.HTTPRouteKey.String("/users/{userId}"),
+		semconv.HTTPRouteKey.String("/api/v0/users/{userId}"),
 	}
 
 	// Start a span for this request.
@@ -460,14 +460,14 @@ func (s *Server) handleDeleteUserRequest(args [1]string, argsEscaped bool, w htt
 //
 // Delete access token for an existing user.
 //
-// DELETE /users/{userId}/accessTokens/{accessTokenId}
+// DELETE /api/v0/users/{userId}/accessTokens/{accessTokenId}
 func (s *Server) handleDeleteUserAccessTokenRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("deleteUserAccessToken"),
 		semconv.HTTPRequestMethodKey.String("DELETE"),
-		semconv.HTTPRouteKey.String("/users/{userId}/accessTokens/{accessTokenId}"),
+		semconv.HTTPRouteKey.String("/api/v0/users/{userId}/accessTokens/{accessTokenId}"),
 	}
 
 	// Start a span for this request.
@@ -605,14 +605,14 @@ func (s *Server) handleDeleteUserAccessTokenRequest(args [2]string, argsEscaped 
 //
 // Get an existing user.
 //
-// GET /users/{userId}
+// GET /api/v0/users/{userId}
 func (s *Server) handleGetUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("getUser"),
 		semconv.HTTPRequestMethodKey.String("GET"),
-		semconv.HTTPRouteKey.String("/users/{userId}"),
+		semconv.HTTPRouteKey.String("/api/v0/users/{userId}"),
 	}
 
 	// Start a span for this request.
@@ -746,14 +746,14 @@ func (s *Server) handleGetUserRequest(args [1]string, argsEscaped bool, w http.R
 //
 // List access tokens for an existing user.
 //
-// GET /users/{userId}/accessTokens
+// GET /api/v0/users/{userId}/accessTokens
 func (s *Server) handleListUserAccessTokensRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("listUserAccessTokens"),
 		semconv.HTTPRequestMethodKey.String("GET"),
-		semconv.HTTPRouteKey.String("/users/{userId}/accessTokens"),
+		semconv.HTTPRouteKey.String("/api/v0/users/{userId}/accessTokens"),
 	}
 
 	// Start a span for this request.
@@ -887,14 +887,14 @@ func (s *Server) handleListUserAccessTokensRequest(args [1]string, argsEscaped b
 //
 // List existing users.
 //
-// GET /users
+// GET /api/v0/users
 func (s *Server) handleListUsersRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("listUsers"),
 		semconv.HTTPRequestMethodKey.String("GET"),
-		semconv.HTTPRouteKey.String("/users"),
+		semconv.HTTPRouteKey.String("/api/v0/users"),
 	}
 
 	// Start a span for this request.
@@ -1009,14 +1009,14 @@ func (s *Server) handleListUsersRequest(args [0]string, argsEscaped bool, w http
 //
 // Update access token for an existing user.
 //
-// PATCH /users/{userId}/accessTokens/{accessTokenId}
+// PATCH /api/v0/users/{userId}/accessTokens/{accessTokenId}
 func (s *Server) handleUpdateUserAccessTokenRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updateUserAccessToken"),
 		semconv.HTTPRequestMethodKey.String("PATCH"),
-		semconv.HTTPRouteKey.String("/users/{userId}/accessTokens/{accessTokenId}"),
+		semconv.HTTPRouteKey.String("/api/v0/users/{userId}/accessTokens/{accessTokenId}"),
 	}
 
 	// Start a span for this request.
@@ -1091,6 +1091,21 @@ func (s *Server) handleUpdateUserAccessTokenRequest(args [2]string, argsEscaped 
 	}
 
 	var rawBody []byte
+	request, rawBody, close, err := s.decodeUpdateUserAccessTokenRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
 
 	var response UpdateUserAccessTokenRes
 	if m := s.cfg.Middleware; m != nil {
@@ -1099,7 +1114,7 @@ func (s *Server) handleUpdateUserAccessTokenRequest(args [2]string, argsEscaped 
 			OperationName:    UpdateUserAccessTokenOperation,
 			OperationSummary: "Update access token for an existing user",
 			OperationID:      "updateUserAccessToken",
-			Body:             nil,
+			Body:             request,
 			RawBody:          rawBody,
 			Params: middleware.Parameters{
 				{
@@ -1115,7 +1130,7 @@ func (s *Server) handleUpdateUserAccessTokenRequest(args [2]string, argsEscaped 
 		}
 
 		type (
-			Request  = struct{}
+			Request  = *AccessTokenBase
 			Params   = UpdateUserAccessTokenParams
 			Response = UpdateUserAccessTokenRes
 		)
@@ -1128,12 +1143,12 @@ func (s *Server) handleUpdateUserAccessTokenRequest(args [2]string, argsEscaped 
 			mreq,
 			unpackUpdateUserAccessTokenParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.UpdateUserAccessToken(ctx, params)
+				response, err = s.h.UpdateUserAccessToken(ctx, request, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.UpdateUserAccessToken(ctx, params)
+		response, err = s.h.UpdateUserAccessToken(ctx, request, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)

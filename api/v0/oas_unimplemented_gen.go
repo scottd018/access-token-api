@@ -17,8 +17,8 @@ var _ Handler = UnimplementedHandler{}
 //
 // Create a new user.
 //
-// POST /users
-func (UnimplementedHandler) CreateUser(ctx context.Context, req *User) (r CreateUserRes, _ error) {
+// POST /api/v0/users
+func (UnimplementedHandler) CreateUser(ctx context.Context, req *UserBase) (r CreateUserRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -26,7 +26,7 @@ func (UnimplementedHandler) CreateUser(ctx context.Context, req *User) (r Create
 //
 // Create an access token for an existing user.
 //
-// POST /users/{userId}/accessTokens
+// POST /api/v0/users/{userId}/accessTokens
 func (UnimplementedHandler) CreateUserAccessToken(ctx context.Context, params CreateUserAccessTokenParams) (r CreateUserAccessTokenRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -35,7 +35,7 @@ func (UnimplementedHandler) CreateUserAccessToken(ctx context.Context, params Cr
 //
 // Delete an existing user.
 //
-// DELETE /users/{userId}
+// DELETE /api/v0/users/{userId}
 func (UnimplementedHandler) DeleteUser(ctx context.Context, params DeleteUserParams) (r DeleteUserRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -44,7 +44,7 @@ func (UnimplementedHandler) DeleteUser(ctx context.Context, params DeleteUserPar
 //
 // Delete access token for an existing user.
 //
-// DELETE /users/{userId}/accessTokens/{accessTokenId}
+// DELETE /api/v0/users/{userId}/accessTokens/{accessTokenId}
 func (UnimplementedHandler) DeleteUserAccessToken(ctx context.Context, params DeleteUserAccessTokenParams) (r DeleteUserAccessTokenRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -53,7 +53,7 @@ func (UnimplementedHandler) DeleteUserAccessToken(ctx context.Context, params De
 //
 // Get an existing user.
 //
-// GET /users/{userId}
+// GET /api/v0/users/{userId}
 func (UnimplementedHandler) GetUser(ctx context.Context, params GetUserParams) (r GetUserRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -62,7 +62,7 @@ func (UnimplementedHandler) GetUser(ctx context.Context, params GetUserParams) (
 //
 // List access tokens for an existing user.
 //
-// GET /users/{userId}/accessTokens
+// GET /api/v0/users/{userId}/accessTokens
 func (UnimplementedHandler) ListUserAccessTokens(ctx context.Context, params ListUserAccessTokensParams) (r ListUserAccessTokensRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -71,7 +71,7 @@ func (UnimplementedHandler) ListUserAccessTokens(ctx context.Context, params Lis
 //
 // List existing users.
 //
-// GET /users
+// GET /api/v0/users
 func (UnimplementedHandler) ListUsers(ctx context.Context) (r ListUsersRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
@@ -80,7 +80,7 @@ func (UnimplementedHandler) ListUsers(ctx context.Context) (r ListUsersRes, _ er
 //
 // Update access token for an existing user.
 //
-// PATCH /users/{userId}/accessTokens/{accessTokenId}
-func (UnimplementedHandler) UpdateUserAccessToken(ctx context.Context, params UpdateUserAccessTokenParams) (r UpdateUserAccessTokenRes, _ error) {
+// PATCH /api/v0/users/{userId}/accessTokens/{accessTokenId}
+func (UnimplementedHandler) UpdateUserAccessToken(ctx context.Context, req *AccessTokenBase, params UpdateUserAccessTokenParams) (r UpdateUserAccessTokenRes, _ error) {
 	return r, ht.ErrNotImplemented
 }

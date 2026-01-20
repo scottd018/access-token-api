@@ -15,6 +15,59 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func TestAccessToken_EncodeDecode(t *testing.T) {
+	var typ AccessToken
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 AccessToken
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAccessTokenBase_EncodeDecode(t *testing.T) {
+	var typ AccessTokenBase
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 AccessTokenBase
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+
+func TestAccessTokenBase_Examples(t *testing.T) {
+
+	for i, tc := range []struct {
+		Input string
+	}{
+		{Input: "{\"id\":12345,\"state\":\"active\"}"},
+	} {
+		tc := tc
+		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
+			var typ AccessTokenBase
+
+			if err := typ.Decode(jx.DecodeStr(tc.Input)); err != nil {
+				if validateErr, ok := errors.Into[*validate.Error](err); ok {
+					t.Skipf("Validation error: %v", validateErr)
+					return
+				}
+				require.NoErrorf(t, err, "Input: %s", tc.Input)
+			}
+
+			e := jx.Encoder{}
+			typ.Encode(&e)
+			require.True(t, std.Valid(e.Bytes()), "Encoded: %s", e.Bytes())
+
+			var typ2 AccessTokenBase
+			require.NoError(t, typ2.Decode(jx.DecodeBytes(e.Bytes())))
+		})
+	}
+}
 func TestAttributeAccessTokenID_EncodeDecode(t *testing.T) {
 	var typ AttributeAccessTokenID
 	typ.SetFake()
@@ -275,6 +328,18 @@ func TestDeleteUserAccessTokenBadRequest_EncodeDecode(t *testing.T) {
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 DeleteUserAccessTokenBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestDeleteUserAccessTokenConflict_EncodeDecode(t *testing.T) {
+	var typ DeleteUserAccessTokenConflict
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 DeleteUserAccessTokenConflict
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestDeleteUserAccessTokenForbidden_EncodeDecode(t *testing.T) {
@@ -577,88 +642,6 @@ func TestListUsersUnauthorized_EncodeDecode(t *testing.T) {
 	var typ2 ListUsersUnauthorized
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
-func TestResponseAccessToken_EncodeDecode(t *testing.T) {
-	var typ ResponseAccessToken
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 ResponseAccessToken
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-
-func TestResponseAccessToken_Examples(t *testing.T) {
-
-	for i, tc := range []struct {
-		Input string
-	}{
-		{Input: "{\"id\":12345,\"state\":\"active\"}"},
-	} {
-		tc := tc
-		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
-			var typ ResponseAccessToken
-
-			if err := typ.Decode(jx.DecodeStr(tc.Input)); err != nil {
-				if validateErr, ok := errors.Into[*validate.Error](err); ok {
-					t.Skipf("Validation error: %v", validateErr)
-					return
-				}
-				require.NoErrorf(t, err, "Input: %s", tc.Input)
-			}
-
-			e := jx.Encoder{}
-			typ.Encode(&e)
-			require.True(t, std.Valid(e.Bytes()), "Encoded: %s", e.Bytes())
-
-			var typ2 ResponseAccessToken
-			require.NoError(t, typ2.Decode(jx.DecodeBytes(e.Bytes())))
-		})
-	}
-}
-func TestResponseAccessTokenCreate_EncodeDecode(t *testing.T) {
-	var typ ResponseAccessTokenCreate
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 ResponseAccessTokenCreate
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-
-func TestResponseAccessTokenCreate_Examples(t *testing.T) {
-
-	for i, tc := range []struct {
-		Input string
-	}{
-		{Input: "{\"accessToken\":\"thisisasecret\",\"id\":12345,\"state\":\"active\"}"},
-	} {
-		tc := tc
-		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
-			var typ ResponseAccessTokenCreate
-
-			if err := typ.Decode(jx.DecodeStr(tc.Input)); err != nil {
-				if validateErr, ok := errors.Into[*validate.Error](err); ok {
-					t.Skipf("Validation error: %v", validateErr)
-					return
-				}
-				require.NoErrorf(t, err, "Input: %s", tc.Input)
-			}
-
-			e := jx.Encoder{}
-			typ.Encode(&e)
-			require.True(t, std.Valid(e.Bytes()), "Encoded: %s", e.Bytes())
-
-			var typ2 ResponseAccessTokenCreate
-			require.NoError(t, typ2.Decode(jx.DecodeBytes(e.Bytes())))
-		})
-	}
-}
 func TestResponseGenericError_EncodeDecode(t *testing.T) {
 	var typ ResponseGenericError
 	typ.SetFake()
@@ -677,11 +660,11 @@ func TestResponseGenericError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"code\":1000,\"message\":\"Request payload is invalid.\"}"},
-		{Input: "{\"code\":1100,\"message\":\"Authentication required or invalid credentials.\"}"},
-		{Input: "{\"code\":1200,\"message\":\"The client does not have sufficient permissions to perform this action.\"}"},
-		{Input: "{\"code\":1300,\"message\":\"User with ID '123' was not found.\"}"},
-		{Input: "{\"code\":1400,\"message\":\"An internal server error has occurred.\"}"},
+		{Input: "{\"message\":\"An internal server error has occurred.\"}"},
+		{Input: "{\"message\":\"Authentication required or invalid credentials.\"}"},
+		{Input: "{\"message\":\"Request payload is invalid.\"}"},
+		{Input: "{\"message\":\"The client does not have sufficient permissions to perform this action.\"}"},
+		{Input: "{\"message\":\"User with ID '123' was not found.\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -703,18 +686,6 @@ func TestResponseGenericError_Examples(t *testing.T) {
 			require.NoError(t, typ2.Decode(jx.DecodeBytes(e.Bytes())))
 		})
 	}
-}
-func TestResponseUser_EncodeDecode(t *testing.T) {
-	var typ ResponseUser
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 ResponseUser
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestUpdateUserAccessTokenBadRequest_EncodeDecode(t *testing.T) {
 	var typ UpdateUserAccessTokenBadRequest
@@ -788,8 +759,20 @@ func TestUser_EncodeDecode(t *testing.T) {
 	var typ2 User
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestUserBase_EncodeDecode(t *testing.T) {
+	var typ UserBase
+	typ.SetFake()
 
-func TestUser_Examples(t *testing.T) {
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UserBase
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+
+func TestUserBase_Examples(t *testing.T) {
 
 	for i, tc := range []struct {
 		Input string
@@ -798,7 +781,7 @@ func TestUser_Examples(t *testing.T) {
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
-			var typ User
+			var typ UserBase
 
 			if err := typ.Decode(jx.DecodeStr(tc.Input)); err != nil {
 				if validateErr, ok := errors.Into[*validate.Error](err); ok {
@@ -812,7 +795,7 @@ func TestUser_Examples(t *testing.T) {
 			typ.Encode(&e)
 			require.True(t, std.Valid(e.Bytes()), "Encoded: %s", e.Bytes())
 
-			var typ2 User
+			var typ2 UserBase
 			require.NoError(t, typ2.Decode(jx.DecodeBytes(e.Bytes())))
 		})
 	}

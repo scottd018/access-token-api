@@ -131,7 +131,7 @@ func encodeCreateUserResponse(response CreateUserRes, w http.ResponseWriter, spa
 
 func encodeCreateUserAccessTokenResponse(response CreateUserAccessTokenRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
-	case *ResponseAccessTokenCreate:
+	case *AccessToken:
 		if err := func() error {
 			if err := response.Validate(); err != nil {
 				return err
@@ -224,7 +224,7 @@ func encodeCreateUserAccessTokenResponse(response CreateUserAccessTokenRes, w ht
 
 func encodeDeleteUserResponse(response DeleteUserRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
-	case *ResponseUser:
+	case *User:
 		if err := func() error {
 			if err := response.Validate(); err != nil {
 				return err
@@ -317,7 +317,7 @@ func encodeDeleteUserResponse(response DeleteUserRes, w http.ResponseWriter, spa
 
 func encodeDeleteUserAccessTokenResponse(response DeleteUserAccessTokenRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
-	case *ResponseAccessToken:
+	case *AccessTokenBase:
 		if err := func() error {
 			if err := response.Validate(); err != nil {
 				return err
@@ -390,6 +390,19 @@ func encodeDeleteUserAccessTokenResponse(response DeleteUserAccessTokenRes, w ht
 
 		return nil
 
+	case *DeleteUserAccessTokenConflict:
+		w.Header().Set("Content-Type", "application/json; charset=utf-8")
+		w.WriteHeader(409)
+		span.SetStatus(codes.Error, http.StatusText(409))
+
+		e := new(jx.Encoder)
+		response.Encode(e)
+		if _, err := e.WriteTo(w); err != nil {
+			return errors.Wrap(err, "write")
+		}
+
+		return nil
+
 	case *DeleteUserAccessTokenInternalServerError:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(500)
@@ -410,7 +423,7 @@ func encodeDeleteUserAccessTokenResponse(response DeleteUserAccessTokenRes, w ht
 
 func encodeGetUserResponse(response GetUserRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
-	case *ResponseUser:
+	case *User:
 		if err := func() error {
 			if err := response.Validate(); err != nil {
 				return err
@@ -676,7 +689,7 @@ func encodeListUsersResponse(response ListUsersRes, w http.ResponseWriter, span 
 
 func encodeUpdateUserAccessTokenResponse(response UpdateUserAccessTokenRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
-	case *ResponseAccessToken:
+	case *AccessTokenBase:
 		if err := func() error {
 			if err := response.Validate(); err != nil {
 				return err

@@ -1,6 +1,6 @@
 openapi: 3.0.2
 servers:
-  - url: /api/v0
+  - url: http://localhost:8081
 info:
   version: 0.0.1
   title: Users Schema
@@ -12,7 +12,7 @@ paths:
   #
   # users
   #
-  /users:
+  /api/v0/users:
     post:
       summary: Create a new user
       operationId: createUser
@@ -30,7 +30,7 @@ paths:
         '403':
           $ref: '#/components/responses/Forbidden'
         '409':
-          $ref: '#/components/responses/UserConflict'
+          $ref: '#/components/responses/Conflict'
         '500':
           $ref: '#/components/responses/InternalServerError'
     get:
@@ -50,7 +50,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /users/{userId}:
+  /api/v0/users/{userId}:
     parameters:
       - $ref: '#/components/parameters/UserID'
     get:
@@ -93,7 +93,7 @@ paths:
   #
   # access tokens
   #
-  /users/{userId}/accessTokens:
+  /api/v0/users/{userId}/accessTokens:
     parameters:
       - $ref: '#/components/parameters/UserID'
     post:
@@ -135,7 +135,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /users/{userId}/accessTokens/{accessTokenId}:
+  /api/v0/users/{userId}/accessTokens/{accessTokenId}:
     parameters:
       - $ref: '#/components/parameters/UserID'
       - $ref: '#/components/parameters/AccessTokenID'
@@ -145,6 +145,8 @@ paths:
       tags:
         - Users
         - Access Tokens
+      requestBody:
+        $ref: '#/components/requestBodies/AccessTokenUpdate'
       responses:
         '200':
           $ref: '#/components/responses/AccessTokenUpdate'
@@ -175,6 +177,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '500':
           $ref: '#/components/responses/InternalServerError'
 
@@ -211,7 +215,7 @@ components:
     #
 
     # user
-    User:
+    UserBase:
       type: object
       required:
         - name
@@ -224,6 +228,42 @@ components:
       example:
         name: dustin-scott
         type: local
+    User:
+      allOf:
+        - $ref: '#/components/schemas/UserBase'
+        - type: object
+          required:
+            - id
+          properties:
+            id:
+              $ref: '#/components/schemas/AttributeUserID'
+      example:
+        id: 12345
+        name: dustin-scott
+        type: local
+
+    # access token
+    AccessTokenBase:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/AttributeAccessTokenID'
+        state:
+          $ref: '#/components/schemas/AttributeAccessTokenState'
+      example:
+        id: 12345
+        state: active
+    AccessToken:
+      allOf:
+        - $ref: '#/components/schemas/AccessTokenBase'
+        - type: object
+          properties:
+            accessToken:
+              $ref: '#/components/schemas/AttributeAccessTokenString'
+      example:
+        accessToken: thisisasecret
+        id: 12345
+        state: active
 
     #
     # attribute schemas
@@ -284,58 +324,12 @@ components:
     ResponseGenericError:
       type: object
       required:
-        - code
         - message
       properties:
-        code:
-          type: integer
-          format: int32
-          description: A unique error code for programmatic handling.
-          example: 1001
         message:
           type: string
           description: A human-readable error message.
           example: "Invalid input: 'name' is required."
-
-    # user
-    ResponseUser:
-      allOf:
-        - $ref: '#/components/schemas/User'
-        - type: object
-          required:
-            - id
-          properties:
-            id:
-              $ref: '#/components/schemas/AttributeUserID'
-      example:
-        id: 12345
-        name: dustin-scott
-        type: local
-
-    # access token
-    ResponseAccessTokenCreate:
-      type: object
-      properties:
-        accessToken:
-          $ref: '#/components/schemas/AttributeAccessTokenString'
-        id:
-          $ref: '#/components/schemas/AttributeAccessTokenID'
-        state:
-          $ref: '#/components/schemas/AttributeAccessTokenState'
-      example:
-        accessToken: thisisasecret
-        id: 12345
-        state: active
-    ResponseAccessToken:
-      type: object
-      properties:
-        id:
-          $ref: '#/components/schemas/AttributeAccessTokenID'
-        state:
-          $ref: '#/components/schemas/AttributeAccessTokenState'
-      example:
-        id: 12345
-        state: active
 
   #
   # requests
@@ -348,7 +342,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/User'
+            $ref: '#/components/schemas/UserBase'
           example:
             name: dustin-scott
             type: local
@@ -360,7 +354,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/User'
+            $ref: '#/components/schemas/AccessTokenBase'
 
   #
   # responses
@@ -374,7 +368,6 @@ components:
           schema:
             $ref: '#/components/schemas/ResponseGenericError'
           example:
-            code: 1000
             message: "Request payload is invalid."
     Unauthorized:
       description: Authentication required or invalid credentials.
@@ -383,7 +376,6 @@ components:
           schema:
             $ref: '#/components/schemas/ResponseGenericError'
           example:
-            code: 1100
             message: "Authentication required or invalid credentials."
     Forbidden:
       description: The client does not have sufficient permissions to perform this action.
@@ -392,7 +384,6 @@ components:
           schema:
             $ref: '#/components/schemas/ResponseGenericError'
           example:
-            code: 1200
             message: "The client does not have sufficient permissions to perform this action."
     NotFound:
       description: The specified resource was not found.
@@ -401,7 +392,6 @@ components:
           schema:
             $ref: '#/components/schemas/ResponseGenericError'
           example:
-            code: 1300
             message: "User with ID '123' was not found."
     InternalServerError:
       description: An internal server error has occurred.
@@ -410,8 +400,13 @@ components:
           schema:
             $ref: '#/components/schemas/ResponseGenericError'
           example:
-            code: 1400
             message: "An internal server error has occurred."
+    Conflict:
+      description: Conflict, an object cannot be deleted, created, or updated due to a conflict.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseGenericError'
 
     # user responses
     UserCreate:
@@ -419,7 +414,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ResponseUser'
+            $ref: '#/components/schemas/User'
       headers:
         Location:
           description: URL of the newly created user
@@ -430,7 +425,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ResponseUser'
+            $ref: '#/components/schemas/User'
     UserList:
       description: User list response.
       content:
@@ -438,19 +433,13 @@ components:
           schema:
             type: array
             items:
-              $ref: '#/components/schemas/ResponseUser'
+              $ref: '#/components/schemas/User'
     UserDelete:
       description: User delete response.
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ResponseUser'
-    UserConflict:
-      description: Conflict, a user with the provided name already exists.
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/ResponseGenericError'
+            $ref: '#/components/schemas/User'
 
     # access token responses
     AccessTokenCreate:
@@ -458,7 +447,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ResponseAccessTokenCreate'
+            $ref: '#/components/schemas/AccessToken'
     AccessTokenList:
       description: Access token list response.
       content:
@@ -466,16 +455,16 @@ components:
           schema:
             type: array
             items:
-              $ref: '#/components/schemas/ResponseAccessToken'
+              $ref: '#/components/schemas/AccessTokenBase'
     AccessTokenUpdate:
       description: Access token update response.
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ResponseAccessToken'
+            $ref: '#/components/schemas/AccessTokenBase'
     AccessTokenDelete:
       description: Access token delete response.
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ResponseAccessToken'
+            $ref: '#/components/schemas/AccessTokenBase'

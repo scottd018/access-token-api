@@ -9,6 +9,66 @@ import (
 	"github.com/ogen-go/ogen/validate"
 )
 
+func (s *AccessToken) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if value, ok := s.State.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "state",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *AccessTokenBase) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if value, ok := s.State.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "state",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
 func (s AttributeAccessTokenState) Validate() error {
 	switch s {
 	case "active":
@@ -50,7 +110,7 @@ func (s AttributeUserType) Validate() error {
 }
 
 func (s ListUserAccessTokensOKApplicationJSON) Validate() error {
-	alias := ([]ResponseAccessToken)(s)
+	alias := ([]AccessTokenBase)(s)
 	if alias == nil {
 		return errors.New("nil is invalid value")
 	}
@@ -75,7 +135,7 @@ func (s ListUserAccessTokensOKApplicationJSON) Validate() error {
 }
 
 func (s ListUsersOKApplicationJSON) Validate() error {
-	alias := ([]ResponseUser)(s)
+	alias := ([]User)(s)
 	if alias == nil {
 		return errors.New("nil is invalid value")
 	}
@@ -99,67 +159,7 @@ func (s ListUsersOKApplicationJSON) Validate() error {
 	return nil
 }
 
-func (s *ResponseAccessToken) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if value, ok := s.State.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "state",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s *ResponseAccessTokenCreate) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if value, ok := s.State.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "state",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s *ResponseUser) Validate() error {
+func (s *User) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -193,7 +193,7 @@ func (s *ResponseUser) Validate() error {
 	return nil
 }
 
-func (s *User) Validate() error {
+func (s *UserBase) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}

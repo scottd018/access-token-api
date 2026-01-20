@@ -3,6 +3,39 @@
 package api
 
 // SetFake set fake values.
+func (s *AccessToken) SetFake() {
+	{
+		{
+			s.ID.SetFake()
+		}
+	}
+	{
+		{
+			s.State.SetFake()
+		}
+	}
+	{
+		{
+			s.AccessToken.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *AccessTokenBase) SetFake() {
+	{
+		{
+			s.ID.SetFake()
+		}
+	}
+	{
+		{
+			s.State.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
 func (s *AttributeAccessTokenID) SetFake() {
 	var unwrapped int64
 	{
@@ -145,6 +178,15 @@ func (s *DeleteUserAccessTokenBadRequest) SetFake() {
 		unwrapped.SetFake()
 	}
 	*s = DeleteUserAccessTokenBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *DeleteUserAccessTokenConflict) SetFake() {
+	var unwrapped ResponseGenericError
+	{
+		unwrapped.SetFake()
+	}
+	*s = DeleteUserAccessTokenConflict(unwrapped)
 }
 
 // SetFake set fake values.
@@ -311,11 +353,11 @@ func (s *ListUserAccessTokensNotFound) SetFake() {
 
 // SetFake set fake values.
 func (s *ListUserAccessTokensOKApplicationJSON) SetFake() {
-	var unwrapped []ResponseAccessToken
+	var unwrapped []AccessTokenBase
 	{
 		unwrapped = nil
 		for i := 0; i < 0; i++ {
-			var elem ResponseAccessToken
+			var elem AccessTokenBase
 			{
 				elem.SetFake()
 			}
@@ -363,11 +405,11 @@ func (s *ListUsersInternalServerError) SetFake() {
 
 // SetFake set fake values.
 func (s *ListUsersOKApplicationJSON) SetFake() {
-	var unwrapped []ResponseUser
+	var unwrapped []User
 	{
 		unwrapped = nil
 		for i := 0; i < 0; i++ {
-			var elem ResponseUser
+			var elem User
 			{
 				elem.SetFake()
 			}
@@ -414,67 +456,10 @@ func (s *OptAttributeAccessTokenString) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *ResponseAccessToken) SetFake() {
-	{
-		{
-			s.ID.SetFake()
-		}
-	}
-	{
-		{
-			s.State.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *ResponseAccessTokenCreate) SetFake() {
-	{
-		{
-			s.AccessToken.SetFake()
-		}
-	}
-	{
-		{
-			s.ID.SetFake()
-		}
-	}
-	{
-		{
-			s.State.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
 func (s *ResponseGenericError) SetFake() {
 	{
 		{
-			s.Code = int32(0)
-		}
-	}
-	{
-		{
 			s.Message = "string"
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *ResponseUser) SetFake() {
-	{
-		{
-			s.Name.SetFake()
-		}
-	}
-	{
-		{
-			s.Type.SetFake()
-		}
-	}
-	{
-		{
-			s.ID.SetFake()
 		}
 	}
 }
@@ -526,6 +511,25 @@ func (s *UpdateUserAccessTokenUnauthorized) SetFake() {
 
 // SetFake set fake values.
 func (s *User) SetFake() {
+	{
+		{
+			s.Name.SetFake()
+		}
+	}
+	{
+		{
+			s.Type.SetFake()
+		}
+	}
+	{
+		{
+			s.ID.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *UserBase) SetFake() {
 	{
 		{
 			s.Name.SetFake()

@@ -1,0 +1,481 @@
+openapi: 3.0.2
+servers:
+  - url: /api/v0
+info:
+  version: 0.0.1
+  title: Users Schema
+
+#
+# api
+#
+paths:
+  #
+  # users
+  #
+  /users:
+    post:
+      summary: Create a new user
+      operationId: createUser
+      tags:
+        - Users
+      requestBody:
+        $ref: '#/components/requestBodies/UserCreate'
+      responses:
+        '201':
+          $ref: '#/components/responses/UserCreate'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/UserConflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    get:
+      summary: List existing users
+      operationId: listUsers
+      tags:
+        - Users
+      responses:
+        '200':
+          $ref: '#/components/responses/UserList'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /users/{userId}:
+    parameters:
+      - $ref: '#/components/parameters/UserID'
+    get:
+      summary: Get an existing user
+      operationId: getUser
+      tags:
+        - Users
+      responses:
+        '200':
+          $ref: '#/components/responses/UserRead'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      summary: Delete an existing user
+      operationId: deleteUser
+      tags:
+        - Users
+      responses:
+        '204':
+          $ref: '#/components/responses/UserRead'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  #
+  # access tokens
+  #
+  /users/{userId}/accessTokens:
+    parameters:
+      - $ref: '#/components/parameters/UserID'
+    post:
+      summary: Create an access token for an existing user
+      operationId: createUserAccessToken
+      tags:
+        - Users
+        - Access Tokens
+      responses:
+        '201':
+          $ref: '#/components/responses/AccessTokenCreate'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    get:
+      summary: List access tokens for an existing user
+      operationId: listUserAccessTokens
+      tags:
+        - Users
+        - Access Tokens
+      responses:
+        '200':
+          $ref: '#/components/responses/AccessTokenList'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /users/{userId}/accessTokens/{accessTokenId}:
+    parameters:
+      - $ref: '#/components/parameters/UserID'
+      - $ref: '#/components/parameters/AccessTokenID'
+    patch:
+      summary: Update access token for an existing user
+      operationId: updateUserAccessToken
+      tags:
+        - Users
+        - Access Tokens
+      responses:
+        '200':
+          $ref: '#/components/responses/AccessTokenUpdate'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      summary: Delete access token for an existing user
+      operationId: deleteUserAccessToken
+      tags:
+        - Users
+        - Access Tokens
+      responses:
+        '204':
+          $ref: '#/components/responses/AccessTokenDelete'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  #
+  # parameters
+  #
+  parameters:
+    # user parameters
+    UserID:
+      name: userId
+      in: path
+      description: The unique identifier of the user.
+      required: true
+      schema:
+        $ref: '#/components/schemas/AttributeUserID'
+
+    # access token parameters
+    AccessTokenID:
+      name: accessTokenId
+      in: path
+      description: The unique identifier of the access token.
+      required: true
+      schema:
+        $ref: '#/components/schemas/AttributeAccessTokenID'
+      example: 12345
+
+  #
+  # reusable schemas
+  #
+  schemas:
+    #
+    # object schemas
+    #
+
+    # user
+    User:
+      type: object
+      required:
+        - name
+        - type
+      properties:
+        name:
+          $ref: '#/components/schemas/AttributeUserName'
+        type:
+          $ref: '#/components/schemas/AttributeUserType'
+      example:
+        name: dustin-scott
+        type: local
+
+    #
+    # attribute schemas
+    #
+
+    # user
+    AttributeUserID:
+      type: integer
+      format: int64
+      description: The unique identifier for the user.  Generated internally upon creation.
+      readOnly: true
+      example: 12345
+    AttributeUserName:
+      type: string
+      description: The user's unique identifier or username.
+      minLength: 3
+      maxLength: 64
+      pattern: '^[a-zA-Z0-9_-]+$'
+      example: dustin-scott
+    AttributeUserType:
+      type: string
+      description: Type of the user.
+      enum:
+        - local
+      example: local
+
+    # access token
+    AttributeAccessTokenString:
+      type: string
+      description: Access token for the user.  Generated internally upon creation.  Only accessible on initial creation.
+      readOnly: true
+      example: thisisasecret
+    AttributeAccessTokenID:
+      type: integer
+      format: int64
+      description: The access token identifier for the generated access token.  Generated internally upon creation.
+      readOnly: true
+      example: 12345
+    AttributeAccessTokenState:
+      type: string
+      description: State of the access token.
+      enum:
+        - active
+        - revoked
+      example: active
+
+    # headers
+    AttributeHeaderLocation:
+      type: string
+      format: uri
+      example: /api/v1/{resource}/12345
+
+    #
+    # response schemas
+    #
+
+    # generic
+    ResponseGenericError:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+          description: A unique error code for programmatic handling.
+          example: 1001
+        message:
+          type: string
+          description: A human-readable error message.
+          example: "Invalid input: 'name' is required."
+
+    # user
+    ResponseUser:
+      allOf:
+        - $ref: '#/components/schemas/User'
+        - type: object
+          required:
+            - id
+          properties:
+            id:
+              $ref: '#/components/schemas/AttributeUserID'
+      example:
+        id: 12345
+        name: dustin-scott
+        type: local
+
+    # access token
+    ResponseAccessTokenCreate:
+      type: object
+      properties:
+        accessToken:
+          $ref: '#/components/schemas/AttributeAccessTokenString'
+        id:
+          $ref: '#/components/schemas/AttributeAccessTokenID'
+        state:
+          $ref: '#/components/schemas/AttributeAccessTokenState'
+      example:
+        accessToken: thisisasecret
+        id: 12345
+        state: active
+    ResponseAccessToken:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/AttributeAccessTokenID'
+        state:
+          $ref: '#/components/schemas/AttributeAccessTokenState'
+      example:
+        id: 12345
+        state: active
+
+  #
+  # requests
+  #
+  requestBodies:
+    # user requests
+    UserCreate:
+      description: User object to be created
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/User'
+          example:
+            name: dustin-scott
+            type: local
+
+    # access token requests
+    AccessTokenUpdate:
+      description: Access Token object to be updated
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/User'
+
+  #
+  # responses
+  #
+  responses:
+    # generic responses
+    InvalidRequest:
+      description: Request payload is invalid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseGenericError'
+          example:
+            code: 1000
+            message: "Request payload is invalid."
+    Unauthorized:
+      description: Authentication required or invalid credentials.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseGenericError'
+          example:
+            code: 1100
+            message: "Authentication required or invalid credentials."
+    Forbidden:
+      description: The client does not have sufficient permissions to perform this action.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseGenericError'
+          example:
+            code: 1200
+            message: "The client does not have sufficient permissions to perform this action."
+    NotFound:
+      description: The specified resource was not found.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseGenericError'
+          example:
+            code: 1300
+            message: "User with ID '123' was not found."
+    InternalServerError:
+      description: An internal server error has occurred.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseGenericError'
+          example:
+            code: 1400
+            message: "An internal server error has occurred."
+
+    # user responses
+    UserCreate:
+      description: User create response.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseUser'
+      headers:
+        Location:
+          description: URL of the newly created user
+          schema:
+            $ref: '#/components/schemas/AttributeHeaderLocation'
+    UserRead:
+      description: User read response.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseUser'
+    UserList:
+      description: User list response.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/ResponseUser'
+    UserDelete:
+      description: User delete response.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseUser'
+    UserConflict:
+      description: Conflict, a user with the provided name already exists.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseGenericError'
+
+    # access token responses
+    AccessTokenCreate:
+      description: Access token create response.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseAccessTokenCreate'
+    AccessTokenList:
+      description: Access token list response.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/ResponseAccessToken'
+    AccessTokenUpdate:
+      description: Access token update response.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseAccessToken'
+    AccessTokenDelete:
+      description: Access token delete response.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseAccessToken'

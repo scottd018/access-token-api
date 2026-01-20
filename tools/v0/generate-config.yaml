@@ -1,0 +1,11 @@
+---
+generator:
+  features:
+    enable:
+      - "debug/example_tests"
+      - "client/editors"
+      - "paths/client"
+      - "paths/server"
+      - "client/request/validation"
+      - "server/response/validation"
+      - "ogen/otel"
